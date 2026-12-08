@@ -1,9 +1,14 @@
 # Statistics Deep Dive
 
-A hands-on statistics course in **13 Jupyter notebooks** (plus a start-here notebook and 13 solution notebooks).
+A hands-on statistics course in **17 Jupyter notebooks**: 13 core modules and 4 extension modules (plus a start-here
+notebook and a solution notebook for every module).
 Every concept is explained in detail in the markdown cells, made visible with simulations and plots
-(about 120 figures in the lessons, 60 more in the solutions), and applied in **65 real-world use-case exercises**
+(about 145 figures in the lessons, 85 more in the solutions), and applied in **85 real-world use-case exercises**
 with fully worked, interpreted solutions.
+
+It comes with an interactive companion, the **Statistics Visual Lab** ([`docs/`](docs/)): 17 units in the browser, one per
+notebook, with 85 labs to play with and every formula explained symbol by symbol in plain language.
+[`COURSE.md`](COURSE.md) is a study guide that combines both, one topic per week.
 
 ## Quick start
 
@@ -36,6 +41,27 @@ jupyter lab            # then open 00_start_here.ipynb
 | 11 | `11_logistic_regression_glm` | odds & logit, odds ratios, confusion matrix, ROC/AUC, calibration, cost-based thresholds, Poisson regression | telecom churn · credit scoring · breast-cancer diagnosis *(real data)* · motor-insurance claims |
 | 12 | `12_bayesian_statistics` | prior/posterior, conjugate models, credible intervals, Bayesian A/B testing, shrinkage, Metropolis MCMC | product launch · e-mail subject lines · on-call sizing · marketplace ranking · Challenger O-rings *(real data)* |
 | 13 | `13_time_series` | trend/seasonality, ACF/PACF, smoothing, STL, stationarity, spurious regression, SARIMA, rolling-origin evaluation | daily orders · tourism seasonality · share prices · electricity demand · retail sales |
+
+### Extension modules
+
+Four further modules follow the same pattern. They build on modules 1 to 11 and can be taken in any order.
+
+| # | Notebook | Core concepts | Real-world exercises |
+|---|---|---|---|
+| 14 | `14_survival_analysis` | censoring, Kaplan–Meier, log-rank test, hazard ratio, Cox regression, non-proportional hazards, restricted mean survival time | subscriber retention · bearing lifetimes · 6-MP leukaemia trial *(real data)* · heart transplants *(real data)* · delayed treatment effect |
+| 15 | `15_causal_inference` | potential outcomes, randomisation, confounder/mediator/collider, adjustment, propensity-score weighting, difference-in-differences, regression discontinuity | loyalty app · hiring paradox · disease-management programme · store remodelling · top-rated badge |
+| 16 | `16_mixed_models` | clustered data, intraclass correlation, design effect, random intercepts and slopes, partial pooling, within vs. between effects | reading scores by class · ward ranking · pain trajectories · investment of US firms *(real data)* · exercise and blood pressure |
+| 17 | `17_multivariate_methods` | principal components, scree plot, loadings, standardisation, k-means, silhouette, hierarchical clustering | two test results · wine chemistry *(real data)* · customer segments · store types · handwritten digits *(real data)* |
+
+The extension notebooks add two elements to each formula: a paragraph **"In plain words"** before it and a list
+**"Reading the formula"** after it that explains every symbol.
+
+## Interactive companion and study guide
+
+* **[`COURSE.md`](COURSE.md)** — a 17-week plan: for each week the unit of the Visual Lab, the notebook, the exercises and what you can do afterwards.
+* **[`docs/`](docs/)** — the Statistics Visual Lab, a static web page without a build step. Open `docs/index.html` in a browser, or switch on
+  GitHub Pages for this repository (*Settings → Pages → Deploy from a branch → `main`, folder `/docs`*) to serve it at
+  `https://dthemann.github.io/statistics/`. See [`docs/README.md`](docs/README.md) for how it is organised.
 
 ## How a module works
 

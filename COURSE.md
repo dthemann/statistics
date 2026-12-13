@@ -11,11 +11,13 @@ The pace is **one topic per week**. Weeks 1 to 13 follow the thirteen core noteb
 
 | Step | What you do | Where | Time |
 |---|---|---|---|
-| 1. Play | Work through the unit: read the plain-language explanation, run the labs, take the formulas apart, answer the five self-check questions | Statistics Visual Lab, unit of the week | about 1 h |
+| 1. Play | Work through the unit: read the plain-language explanation, run the labs, take the formulas apart, answer the self-check questions | Statistics Visual Lab, unit of the week | about 1 h |
 | 2. Read and run | Open the notebook, run every cell, change numbers and seeds. You now read it as revision of ideas you have already seen | notebook of the week | 1.5–2.5 h |
 | 3. Do | Solve the five exercises, then compare with the worked solutions, including the interpretation | notebook and `solutions/` | 1.5–2.5 h |
 
 That is four to six hours a week. If a week is short, do step 1 and the first two exercises, and catch up on the rest before starting the next topic: later weeks build on earlier ones.
+
+**Week 3 is the one exception.** Its unit introduces thirteen probability distributions, each with its own story and lab, and takes almost three hours. Its notebook is therefore planned as revision plus three core exercises, so that the week still fits into six hours.
 
 The Visual Lab keeps track of what you have done (page *Study plan*), in the browser you use.
 
@@ -32,7 +34,7 @@ Besides the 17 units it contains a page on **how to read formulas**, a **method 
 |---|---|---|---|---|---|
 | 1 | I · Foundations | Describing data | [`01_descriptive_statistics`](01_descriptive_statistics.ipynb) | 6 | 1.1–1.4 |
 | 2 | I · Foundations | Probability | [`02_probability_foundations`](02_probability_foundations.ipynb) | 5 | 2.1–2.5 |
-| 3 | I · Foundations | Distributions | [`03_probability_distributions`](03_probability_distributions.ipynb) | 4 | 3.1–3.5 |
+| 3 | I · Foundations | Distributions | [`03_probability_distributions`](03_probability_distributions.ipynb) | 21 | 3.1–3.5 |
 | 4 | II · Inference | Samples and averages | [`04_sampling_lln_clt`](04_sampling_lln_clt.ipynb) | 4 | 4.1–4.5 |
 | 5 | II · Inference | Estimates and their uncertainty | [`05_estimation_confidence_intervals`](05_estimation_confidence_intervals.ipynb) | 6 | 5.1–5.5 |
 | 6 | II · Inference | Hypothesis testing | [`06_hypothesis_testing`](06_hypothesis_testing.ipynb) | 7 | 6.1–6.5 |
@@ -93,8 +95,10 @@ Formulas taken apart: Conditional probability; Bayes' theorem; The expected valu
 
 *Which pattern does chance follow in this kind of situation?*
 
-**1. Play — Visual Lab, unit 3 (about 55 minutes).** Labs: Distribution explorer; One story, two distributions; Three distributions that often agree; Reading a Q–Q plot.
-Formulas taken apart: The binomial probability; The Poisson probability; Waiting longer than t; Standardising: the z-score of a normal value.
+**1. Play — Visual Lab, unit 3 (about 2 h 45 min).** Labs: From single answers to a pattern; One kick at a time; The overbooked flight; Waiting for the first success; Deaths by horse kick, Prussian army, 1875–1894; One story, two distributions; Waiting for the tram; The Galton board; How many men are this tall?; Does the past count? A glass and a tyre; The angler's wait; How good is the newcomer?; The multiplying Galton board; Gosset's rubber ruler; Darts around the bullseye; Two equally consistent bakers; The family tree of the thirteen; Three distributions that often agree; Name that distribution; Distribution explorer; Reading a Q–Q plot.
+Formulas taken apart: How uncertain is a yes-or-no outcome?; Average and spread of a count of successes; The binomial probability; First success on try number k; The Poisson probability; Probability as a share of the width; Standardising: the z-score of a normal value; The bell curve itself; Waiting longer than t; No memory; Average and spread of a total waiting time; The beta curve; Typical value and average drift apart; The t value; A sum of squared misses; A ratio of two variances.
+
+*Plan for this week:* The long one: the session takes about 2 h 45 min, in two or three sittings. In the notebook, sections 1 to 6 are revision and exercises 3.1, 3.2 and 3.5 are the core.
 
 **2. Read and run — [`03_probability_distributions.ipynb`](03_probability_distributions.ipynb).** Four functions that describe a distribution · Discrete distributions · The Poisson process · Continuous distributions · $t$, $\chi^2$, $F$ · Summary table · Q–Q plots · Fitting distributions · Interactive explorer.
 
@@ -106,7 +110,7 @@ Formulas taken apart: The binomial probability; The Poisson probability; Waiting
 * **3.4** Pump failures in a chemical plant — *Exponential* (Reliability)
 * **3.5** How big can a claim get? — *Fitting and tail risk* (Insurance / risk management)
 
-**After this week you can** explain what a distribution is and read its picture: heights, areas and the cumulative curve; recognise the story behind the binomial, Poisson, normal, exponential and lognormal distributions; turn a question such as “how often above 50?” into an area under a curve; standardise a value into a z-score and use the 68–95–99.7 rule; judge with a Q–Q plot whether data follow a bell curve.
+**After this week you can** explain what a distribution is and read its picture: bars, areas and the cumulative curve; tell the story behind each of thirteen distributions and name an everyday example of each; pick a plausible distribution for a new situation by asking what kind of number it is and how it comes about; turn a question such as “how often above 50?” into an area under a curve, with z-scores and the 68–95–99.7 rule; say where each distribution breaks down: clusters, memory, long tails, small samples; judge with a Q–Q plot whether data follow a bell curve.
 
 ### Week 4 — Samples and averages
 

@@ -74,6 +74,8 @@ main { min-width: 0; overflow-x: clip; }
 .prose ul, .prose ol { margin: 0; padding-left: 1.3em; display: flex; flex-direction: column; gap: 6px; }
 .page h2 { font-size: 1.62rem; margin-top: 26px; padding-top: 22px; border-top: 1px solid var(--line); }
 .page h3 { font-size: 1.12rem; font-weight: 600; margin-top: 8px; }
+.page h2 .kicker { display: block; font-family: var(--font-ui); font-size: 0.74rem; font-weight: 600; letter-spacing: 0.09em; text-transform: uppercase; color: var(--ink-2); margin-bottom: 5px; }
+.page h2.grp { border-top: 3px solid var(--accent); margin-top: 34px; }
 .eyebrow { font-size: 0.76rem; letter-spacing: 0.09em; text-transform: uppercase; color: var(--ink-2); display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 .eyebrow i { width: 10px; height: 10px; border-radius: 2px; background: var(--pc, var(--accent)); }
 
@@ -91,6 +93,7 @@ main { min-width: 0; overflow-x: clip; }
 .toc { display: flex; flex-wrap: wrap; gap: 6px 8px; align-items: center; font-size: 0.86rem; color: var(--ink-2); }
 .toc button { border: 1px solid var(--line); background: var(--surface); border-radius: 999px; padding: 3px 11px; cursor: pointer; font-size: 0.86rem; }
 .toc button:hover { border-color: var(--accent); color: var(--accent); }
+.toc button.grp { font-weight: 600; background: var(--surface-2); border-color: transparent; }
 
 /* ---------- reading column and callouts */
 .content { display: flex; flex-direction: column; gap: 18px; min-width: 0; }
@@ -100,6 +103,8 @@ main { min-width: 0; overflow-x: clip; }
 .page aside::before { font-size: 0.72rem; letter-spacing: 0.09em; text-transform: uppercase; font-weight: 600; color: var(--ink-2); }
 .page aside.plain { background: var(--accent-soft); border-color: transparent; }
 .page aside.plain::before { content: "In plain words"; color: var(--accent); }
+.page aside.story { background: var(--accent-soft); border-color: transparent; }
+.page aside.story::before { content: "The story"; color: var(--accent); }
 .page aside.trap { background: var(--warn-soft); border-color: transparent; }
 .page aside.trap::before { content: "Trap"; color: var(--warn-ink); }
 .page aside.work { border-left: 4px solid var(--s3); }
@@ -110,6 +115,10 @@ main { min-width: 0; overflow-x: clip; }
 .page aside.more::before { content: "Going deeper"; }
 .page aside ul, .page aside ol { margin: 0; padding-left: 1.2em; display: grid; gap: 5px; }
 .page aside h4 { font-size: 1rem; margin: 0; }
+dl.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 1px; margin: 0; max-width: 80ch; background: var(--line); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+dl.facts > div { background: var(--surface); padding: 10px 14px 11px; display: flex; flex-direction: column; gap: 3px; }
+dl.facts dt { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-2); }
+dl.facts dd { margin: 0; font-size: 0.95rem; line-height: 1.45; }
 
 /* ---------- glossary terms */
 button.term { all: unset; cursor: help; border-bottom: 1.5px dotted var(--accent); color: inherit; }
@@ -160,6 +169,7 @@ button.term:hover, button.term:focus-visible { background: var(--accent-soft); }
 .lg-dot, .lg-circle { width: 9px; height: 9px; border-radius: 50%; }
 .lg-ring { width: 10px; height: 10px; border-radius: 50%; background: none !important; border: 2px solid var(--c); box-sizing: border-box; }
 .lg-square { width: 9px; height: 9px; }
+.lg-box { width: 10px; height: 10px; background: none !important; border: 2px solid var(--c); box-sizing: border-box; }
 .lg-diamond { width: 8px; height: 8px; transform: rotate(45deg); }
 .lg-triangle { width: 0; height: 0; background: none !important; border-left: 5.5px solid transparent; border-right: 5.5px solid transparent; border-bottom: 10px solid var(--c); }
 .lg-cross { width: 10px; height: 10px; clip-path: polygon(35% 0, 65% 0, 65% 35%, 100% 35%, 100% 65%, 65% 65%, 65% 100%, 35% 100%, 35% 65%, 0 65%, 0 35%, 35% 35%); }
@@ -178,6 +188,16 @@ button.term:hover, button.term:focus-visible { background: var(--accent-soft); }
 .stat b { font-size: 1.12rem; font-weight: 600; line-height: 1.3; }
 .lab-out { font-size: 0.97rem; max-width: 76ch; }
 .lab-out:empty { display: none; }
+.which { display: flex; flex-direction: column; gap: 12px; }
+.which-count { font-size: 0.76rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-2); }
+.which-story { margin: 0; font-size: 1.06rem; line-height: 1.5; max-width: 68ch; }
+.which-opts { display: flex; flex-wrap: wrap; gap: 6px; }
+.which-opts button { border: 1px solid var(--line); background: var(--surface); color: var(--ink); border-radius: 7px; padding: 5px 11px; cursor: pointer; font-size: 0.9rem; }
+.which-opts button:hover:not(:disabled) { border-color: var(--accent); color: var(--accent); }
+.which-opts button:disabled { cursor: default; opacity: 0.55; }
+.which-opts button.right { background: var(--good-soft); border-color: var(--good); color: var(--ink); opacity: 1; font-weight: 600; }
+.which-opts button.wrong { background: var(--bad-soft); border-color: var(--bad); color: var(--ink); opacity: 1; }
+.which-fb { margin: 0; max-width: 72ch; }
 .lab-out .verdict { border-left: 3px solid var(--accent); padding: 2px 0 2px 12px; }
 .lab-notes { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px 22px; border-top: 1px solid var(--line); padding-top: 14px; font-size: 0.94rem; }
 .lab-notes > div { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
@@ -189,14 +209,14 @@ button.term:hover, button.term:focus-visible { background: var(--accent-soft); }
 .mini-table th, .mini-table td { padding: 4px 10px; border-bottom: 1px solid var(--line); text-align: right; }
 .mini-table th:first-child, .mini-table td:first-child { text-align: left; }
 .mini-table th { font-weight: 600; color: var(--ink-2); font-size: 0.8rem; }
-.scroll-x { overflow-x: auto; }
+.scroll-x { position: relative; overflow-x: auto; }
 
 /* ---------- formula anatomy */
 .formula { background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: var(--radius); padding: 16px clamp(14px, 2.2vw, 24px) 18px; display: flex; flex-direction: column; gap: 12px; }
 .f-head { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
 .f-tag { font-size: 0.72rem; letter-spacing: 0.09em; text-transform: uppercase; color: var(--accent); font-weight: 600; }
 .f-head h4 { font-size: 1.06rem; font-weight: 600; margin: 0; }
-.f-tex { font-size: 1.32rem; padding: 14px 8px; overflow-x: auto; overflow-y: hidden; text-align: center; background: var(--surface-2); border-radius: 8px; }
+.f-tex { position: relative; font-size: 1.32rem; padding: 14px 8px; overflow-x: auto; overflow-y: hidden; text-align: center; background: var(--surface-2); border-radius: 8px; }
 .f-tex .fp { border-radius: 4px; padding: 0.1em 0.14em; margin: 0 0.02em; background: var(--pc); transition: box-shadow 0.12s; cursor: default; }
 .f-tex .fp.hl { box-shadow: 0 0 0 2.5px var(--accent); }
 .f-say { font-size: 1rem; max-width: 76ch; }
@@ -212,7 +232,7 @@ button.term:hover, button.term:focus-visible { background: var(--accent-soft); }
 .f-why { display: flex; flex-direction: column; gap: 6px; font-size: 0.95rem; max-width: 80ch; }
 .f-example > div, .f-why > div, .lab-notes > div > div, .q-why { display: flex; flex-direction: column; gap: 7px; }
 .katex { font-size: 1.06em; }
-.katex-display { margin: 0.4em 0; overflow-x: auto; overflow-y: hidden; padding: 2px 0; }
+.katex-display { position: relative; margin: 0.4em 0; overflow-x: auto; overflow-y: hidden; padding: 2px 0; }
 
 /* ---------- quiz / predict */
 .quiz { display: flex; flex-direction: column; gap: 14px; }
@@ -244,7 +264,7 @@ button.term:hover, button.term:focus-visible { background: var(--accent-soft); }
 .table th, .table td { text-align: left; padding: 9px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
 .table th { font-size: 0.76rem; letter-spacing: 0.07em; text-transform: uppercase; color: var(--ink-2); font-weight: 600; }
 .table td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
-.table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
+.table-wrap { position: relative; overflow-x: auto; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }   /* relative: keeps the hidden MathML copies of formulas inside the scroller */
 .table-wrap .table tr:last-child td { border-bottom: 0; }
 .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(238px, 1fr)); gap: 12px; }
 .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 16px; display: flex; flex-direction: column; gap: 6px; text-decoration: none; color: var(--ink); }
@@ -274,8 +294,8 @@ dl.gloss dd { margin: 3px 0 0; font-size: 0.95rem; }
 /* ---------- small screens */
 @media (max-width: 900px) {
   .shell { grid-template-columns: minmax(0, 1fr); }
-  .rail { position: fixed; inset: 0 auto 0 0; width: min(88vw, 320px); z-index: 60; transform: translateX(-102%); transition: transform 0.2s; box-shadow: 0 0 40px rgba(0, 0, 0, 0.25); }
-  body.nav-open .rail { transform: none; }
+  .rail { position: fixed; inset: 0 auto 0 0; width: min(88vw, 320px); z-index: 60; transform: translateX(-102%); visibility: hidden; transition: transform 0.2s, visibility 0s linear 0.2s; box-shadow: 0 0 40px rgba(0, 0, 0, 0.25); }
+  body.nav-open .rail { transform: none; visibility: visible; transition: transform 0.2s, visibility 0s; }
   .scrim { display: none; position: fixed; inset: 0; background: rgba(8, 12, 20, 0.45); z-index: 55; }
   body.nav-open .scrim { display: block; }
   .topbar { display: flex; align-items: center; gap: 12px; position: sticky; top: 0; z-index: 50; background: var(--surface); border-bottom: 1px solid var(--line); padding: 9px 16px; }
@@ -287,6 +307,8 @@ dl.gloss dd { margin: 3px 0 0; font-size: 0.95rem; }
 }
 @media (max-width: 520px) {
   body { font-size: 16px; }
+  .toc.long { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 6px; scrollbar-width: thin; }
+  .toc.long > * { flex: none; white-space: nowrap; }
   .f-tex { font-size: 1.08rem; }
   .f-part { grid-template-columns: minmax(0, 1fr); }
   .f-sym { width: fit-content; }

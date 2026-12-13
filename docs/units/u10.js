@@ -207,7 +207,7 @@ SVL.lab("u10-collin", {
   stats: [["vif", "Variance inflation factor"], ["sd1", "Typical error, TV effect"], ["sd2", "Typical error, online effect"], ["sds", "Typical error of their sum"]],
   sim(L) {
     const r = L.rng, rho = L.s.rho, n = 104, est = []; let first = null;
-    for (let k = 0; k < 400; k++) { const X = [], y = [], tv = [], on = []; for (let i = 0; i < n; i++) { const z = r.norm(), a = 30 + 8 * z, b = 18 + 5 * (rho * z + Math.sqrt(1 - rho * rho) * r.norm()); tv.push(a); on.push(b); X.push([1, a, b]); y.push(200 + 1.8 * a + 3.0 * b + r.norm(0, 25)); } const m = S.ols(X, y); est.push([m.b[1], m.b[2]]); if (!first) first = { tv, on }; }
+    for (let k = 0; k < 400; k++) { const X = [], y = [], tv = [], on = []; for (let i = 0; i < n; i++) { const z = r.norm(), a = 30 + 6 * z, b = 18 + 6 * (rho * z + Math.sqrt(1 - rho * rho) * r.norm()); tv.push(a); on.push(b); X.push([1, a, b]); y.push(200 + 1.8 * a + 3.0 * b + r.norm(0, 25)); } const m = S.ols(X, y); est.push([m.b[1], m.b[2]]); if (!first) first = { tv, on }; }
     L.data = { est, first };
   },
   draw(L) {

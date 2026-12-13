@@ -7,7 +7,7 @@ Every concept is explained in detail in the markdown cells, made visible with si
 with fully worked, interpreted solutions.
 
 It comes with an interactive companion, the **Statistics Visual Lab** ([`docs/`](docs/)): 17 units in the browser, one per
-notebook, with 85 labs to play with and every formula explained symbol by symbol in plain language.
+notebook, with 102 labs to play with and every formula explained symbol by symbol in plain language.
 [`COURSE.md`](COURSE.md) is a study guide that combines both, one topic per week.
 
 ## Quick start

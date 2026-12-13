@@ -164,14 +164,14 @@ SVL.lab("u17-rotate", {
   actions: { best(L) { const [a, b, c] = L.def.cov(L); let t = 0.5 * Math.atan2(2 * b, a - c) * 180 / Math.PI; if (t < 0) t += 180; L.ctl.ang.set(Math.round(t) % 180); } },
   draw(L) {
     const d = L.data, th = L.s.ang * Math.PI / 180, ux = Math.cos(th), uy = Math.sin(th), P = L.P.sc, Q = L.P.cur, [a, b, c] = L.def.cov(L), tot = a + c, share = t => (a * Math.cos(t) ** 2 + 2 * b * Math.sin(t) * Math.cos(t) + c * Math.sin(t) ** 2) / tot;
-    P.begin([-3.4, 3.4], [-3.4, 3.4], { equal: true, xlabel: "test 1 (standard deviations from the average)", ylabel: "test 2", xgrid: true });
+    P.begin([-3.4, 3.4], [-3.4, 3.4], { equal: "fit", xlabel: "test 1 (standard deviations from the average)", ylabel: "test 2", xgrid: true });
     const pr = d.map(p => p[0] * ux + p[1] * uy); d.forEach((p, i) => P.seg(p[0], p[1], pr[i] * ux, pr[i] * uy, { color: "mute", width: 1 }));
     P.line([-4.5 * ux, 4.5 * ux], [-4.5 * uy, 4.5 * uy], { color: "orange", width: 2.6 }).dots(d.map(p => p[0]), d.map(p => p[1]), { color: "blue", r: 3, alpha: 0.7, ring: false }).dots(pr.map(v => v * ux), pr.map(v => v * uy), { color: "orange", r: 2.4, ring: false });
     P.legend([{ label: "a pupil", color: "blue", kind: "dot" }, { label: "the new axis and the pupils' positions on it", color: "orange" }]);
     let tb = 0.5 * Math.atan2(2 * b, a - c); if (tb < 0) tb += Math.PI; const xs = S.linspace(0, 180, 181);
     Q.begin([0, 180], [0, 1.02], { xlabel: "direction of the axis, in degrees", ylabel: "share of the variation", yfmt: v => pct(v, 0), xticks: [0, 45, 90, 135, 180] });
     Q.line(xs, xs.map(v => share(v * Math.PI / 180)), { color: "blue", width: 2.4 }).vline(tb * 180 / Math.PI, { color: "ink2", label: "best", left: tb > 2.4 }).dots([L.s.ang], [share(th)], { color: "orange", r: 6.5 });
-    Q.click(h => { L.ctl.ang.set(Math.round(S.clamp(h.x, 0, 179))); });
+    Q.click(h => { L.ctl.ang.set(Math.round(S.clamp(h.x, 0, 179))); L.redraw(); });
     L.set("sh", pct(share(th), 0)); L.set("rest", pct(1 - share(th), 0)); L.set("best", fmt(tb * 180 / Math.PI, 0) + "°, catching " + pct(share(tb), 0)); L.set("w", fmt(ux, 2) + " and " + fmt(uy, 2));
     const near = Math.abs(L.s.ang - tb * 180 / Math.PI) < 3;
     L.say(`The new score is ${fmt(ux, 2)} × test 1 ${uy >= 0 ? "+" : "−"} ${fmt(Math.abs(uy), 2)} × test 2. Along this axis the pupils differ by ${pct(share(th), 0)} of all the variation in the two tests; the rest, ${pct(1 - share(th), 0)}, is lost in the grey lines. ` + (near ? `This is the best possible direction: the first principal component. One number per pupil now carries ${pct(share(tb), 0)} of what two numbers said.` : L.s.ang === 0 ? "At 0° the axis is simply test 1: the second test is ignored." : L.s.ang === 90 ? "At 90° the axis is simply test 2." : `The best direction is at ${fmt(tb * 180 / Math.PI, 0)}°.`));

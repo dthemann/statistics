@@ -93,15 +93,22 @@ class Plot {
     const c = this.ctx; this.fo = o; this.xd = xd; this.yd = yd; this.xlog = !!o.xlog; this.ylog = !!o.ylog;
     c.setTransform(this.dpr, 0, 0, this.dpr, 0, 0); c.clearRect(0, 0, this.w, this.h);
     this.font = (s = 12, wgt = 400) => wgt + " " + s + "px " + (SVL.color("--font-ui") || "system-ui, sans-serif");
-    const xt = o.xticks || (this.xlog ? this._logTicks(xd) : SVL.ticks(xd[0], xd[1], o.xn || Math.max(3, Math.min(8, Math.floor(this.w / 90)))));
-    const yt = o.yaxis === false ? [] : (o.yticks || (this.ylog ? this._logTicks(yd) : SVL.ticks(yd[0], yd[1], o.yn || Math.max(3, Math.floor(this.h / 55)))));
-    const xf = o.xfmt || tickFormatter(xt), yf = o.yfmt || tickFormatter(yt);
+    const mkx = d => o.xticks || (this.xlog ? this._logTicks(d) : SVL.ticks(d[0], d[1], o.xn || Math.max(3, Math.min(8, Math.floor(this.w / 90)))));
+    const mky = d => (o.yaxis === false ? [] : (o.yticks || (this.ylog ? this._logTicks(d) : SVL.ticks(d[0], d[1], o.yn || Math.max(3, Math.floor(this.h / 55))))));
+    let xt = mkx(xd), yt = mky(yd), xf = o.xfmt || tickFormatter(xt), yf = o.yfmt || tickFormatter(yt);
     c.font = this.font(11.5); let ml = 14; yt.forEach(t => { ml = Math.max(ml, c.measureText(yf(t)).width + 14); });
     let xl = o.xlabel ? [o.xlabel] : [];
     if (o.xlabel) { c.font = this.font(12); if (c.measureText(o.xlabel).width > this.w - 12) { const mid = o.xlabel.length / 2; let cut = -1; for (let i = 0; i < o.xlabel.length; i++) if (o.xlabel[i] === " " && (cut < 0 || Math.abs(i - mid) < Math.abs(cut - mid))) cut = i; if (cut > 0) xl = [o.xlabel.slice(0, cut), o.xlabel.slice(cut + 1)]; } c.font = this.font(11.5); }
     this.m = { l: o.ml != null ? o.ml : Math.ceil(ml), r: o.mr != null ? o.mr : 16, t: (o.ylabel ? 26 : 12) + (o.mt || 0), b: o.xaxis === false ? 10 : (xl.length ? 31 + 15 * xl.length : 28) };
     const { l, r, t, b } = this.m, W = this.w, H = this.h; this.pw = W - l - r; this.ph = H - t - b;
-    if (o.equal) this.yd = [yd[0], yd[0] + (xd[1] - xd[0]) * this.ph / this.pw];          // one data unit is equally long on both axes
+    /* equal: one data unit is equally long on both axes.
+       "fit": both requested ranges stay fully visible; the axis that has room to spare is widened around its centre.
+       true:  the x range is kept and the y range starts at yd[0] and runs as far as the plot height allows (for pictures that sit on a baseline). */
+    if (o.equal === "fit") {
+      const u = Math.min(this.pw / (xd[1] - xd[0]), this.ph / (yd[1] - yd[0])), xs = this.pw / u, ys = this.ph / u, xm = (xd[0] + xd[1]) / 2, ym = (yd[0] + yd[1]) / 2;
+      this.xd = [xm - xs / 2, xm + xs / 2]; this.yd = [ym - ys / 2, ym + ys / 2];
+      xt = mkx(this.xd); yt = mky(this.yd); xf = o.xfmt || tickFormatter(xt); yf = o.yfmt || tickFormatter(yt);
+    } else if (o.equal) this.yd = [yd[0], yd[0] + (xd[1] - xd[0]) * this.ph / this.pw];
     c.lineWidth = 1; c.strokeStyle = SVL.color("grid");
     if (o.grid !== false) yt.forEach(v => { const y = Math.round(this.Y(v)) + 0.5; if (y < t - 1 || y > H - b + 1) return; c.beginPath(); c.moveTo(l, y); c.lineTo(W - r, y); c.stroke(); });
     if (o.xgrid) xt.forEach(v => { const x = Math.round(this.X(v)) + 0.5; if (x < l - 1 || x > W - r + 1) return; c.beginPath(); c.moveTo(x, t); c.lineTo(x, H - b); c.stroke(); });
@@ -226,8 +233,8 @@ class Plot {
   }
   _bind() {
     const ov = this.over;
-    ov.addEventListener("pointermove", ev => { const p = this._pos(ev); if (this._active) { ev.preventDefault(); this._drag.move(this._active, p); return; } if (this._drag && this._drag.hit) ov.style.cursor = this._drag.hit(p) ? "grab" : (this._click ? "pointer" : "default"); this._showTip(p); this._kb = null; });
-    ov.addEventListener("pointerleave", () => { if (!this._active) { this.tip.hidden = true; this._clearOver(); } });
+    ov.addEventListener("pointermove", ev => { const p = this._pos(ev); if (this._active != null) { ev.preventDefault(); this._drag.move(this._active, p); return; } if (this._drag && this._drag.hit) ov.style.cursor = this._drag.hit(p) ? "grab" : (this._click ? "pointer" : "default"); this._showTip(p); this._kb = null; });
+    ov.addEventListener("pointerleave", () => { if (this._active == null) { this.tip.hidden = true; this._clearOver(); } });
     ov.addEventListener("pointerdown", ev => { const p = this._pos(ev); if (this._drag) { const hnd = this._drag.hit(p); if (hnd != null && hnd !== false) { this._active = hnd; ov.setPointerCapture(ev.pointerId); ov.style.cursor = "grabbing"; this.tip.hidden = true; ev.preventDefault(); return; } } if (this._click && p.inside) this._click(p); });
     const up = ev => { if (this._active != null) { const a = this._active; this._active = null; ov.style.cursor = "grab"; try { ov.releasePointerCapture(ev.pointerId); } catch (e) { /* already released */ } if (this._drag.end) this._drag.end(a); } };
     ov.addEventListener("pointerup", up); ov.addEventListener("pointercancel", up);

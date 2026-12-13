@@ -167,7 +167,7 @@ SVL.lab("u08-power", {
   draw(L) {
     const { p0, rel, pw } = L.s, traffic = Math.round(Math.pow(10, L.s.lt) / 10) * 10, need = r => S.nTwoProportions(p0, p0 * (1 + r), pw, 0.05), n = need(rel), P = L.P.main, rs = S.linspace(0.02, 0.5, 120);
     P.begin([0.02, 0.5], [Math.max(10, need(0.5) * 0.7), need(0.02) * 1.3], { ylog: true, xlabel: "smallest relative lift worth detecting", xfmt: v => "+" + pct(v, 0), ylabel: "visitors per variant", yfmt: v => (v >= 1e6 ? v / 1e6 + "M" : v >= 1000 ? v / 1000 + "K" : String(v)) });
-    P.line(rs, rs.map(need), { color: "blue" }).dots([rel], [n], { color: "blue", r: 6 }).hline(traffic * 7, { color: "ink2", label: "one week of traffic per variant" });
+    P.line(rs, rs.map(need), { color: "blue" }).dots([rel], [n], { color: "blue", r: 6 }).hline(traffic * 7 / 2, { color: "ink2", label: "one week of traffic per variant" });
     P.hover(h => { const r = S.clamp(h.x, 0.02, 0.5); return { x: r, pts: [[r, need(r), "blue"]], title: "lift of +" + pct(r, 0), rows: [["visitors per variant", fmt(need(r), 0), "blue"], ["days", fmt(Math.ceil(2 * need(r) / traffic), 0)]] }; });
     const days = 2 * n / traffic, d = p0 * rel;
     L.set("n", fmt(Math.ceil(n), 0)); L.set("days", fmt(Math.ceil(days), 0)); L.set("abs", fmt(100 * d, 2) + " points"); L.set("rule", fmt(16 * p0 * (1 - p0) / (d * d), 0));

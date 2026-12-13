@@ -141,7 +141,7 @@ SVL.formula("u12-mean", {
 SVL.lab("u12-update", {
   title: "Prior times likelihood", simulated: false,
   lead: T`The product launch of exercise 12.1. Grey: what was believed before. Orange: what the data alone say. Blue: the result of combining them.`,
-  controls: [R("pm", "Prior: expected conversion rate", 0.01, 0.5, 0.005, 0.04, { fmt: v => pct(v, 1) }), R("pw", "Prior: how many visitors it is worth", 0, 400, 5, 100), R("n", "Data: visitors", 0, 600, 5, 40), R("k", "Data: purchases", 0, 40, 1, 3), B("buy", "One more visitor: buys"), B("nobuy", "One more visitor: leaves")],
+  controls: [R("pm", "Prior: expected conversion rate", 0.01, 0.5, 0.005, 0.04, { fmt: v => pct(v, 1) }), R("pw", "Prior: how many visitors it is worth", 0, 400, 5, 100), R("n", "Data: visitors", 0, 600, 1, 40), R("k", "Data: purchases", 0, 40, 1, 3), B("buy", "One more visitor: buys"), B("nobuy", "One more visitor: leaves")],
   plots: [{ id: "main", height: 300, label: "Prior, likelihood and posterior densities of a conversion rate" }],
   stats: [["obs", "Observed share"], ["pm", "Posterior mean"], ["ci", "95 % credible interval"], ["w", "Weight of the data"], ["p5", "Probability the rate is above 5 %"]],
   on: { n(L) { L.ctl.k.range(0, Math.max(1, L.s.n)); } },
@@ -149,16 +149,16 @@ SVL.lab("u12-update", {
   draw(L) {
     const { pm, pw, n } = L.s, k = Math.min(L.s.k, n), a = Math.max(pm * pw, 0) + (pw === 0 ? 1 : 0), b = Math.max((1 - pm) * pw, 0) + (pw === 0 ? 1 : 0), a1 = a + k, b1 = b + n - k, P = L.P.main;
     const hi = Math.min(1, Math.max(0.2, D.beta.q(0.999, a1, b1) * 1.3, n ? (k / n) * 1.8 : 0, pm * 2.2)), xs = S.linspace(0.0005, hi, 400);
-    const fp = xs.map(x => D.beta.pdf(x, a, b)), fl = n ? xs.map(x => D.beta.pdf(x, k + 1, n - k + 1)) : null, fq = xs.map(x => D.beta.pdf(x, a1, b1)), top = Math.max(...fq, ...(fl || [0]), ...(pw > 0 ? fp : [0])) * 1.12;
+    const fp = xs.map(x => D.beta.pdf(x, a, b)), fl = n ? xs.map(x => D.beta.pdf(x, k + 1, n - k + 1)) : null, fq = xs.map(x => D.beta.pdf(x, a1, b1)), top = Math.max(...fq, ...(fl || [0]), ...fp) * 1.12;
     P.begin([0, hi], [0, top], { yaxis: false, grid: false, xlabel: "conversion rate", xfmt: v => pct(v, hi < 0.25 ? 1 : 0) });
-    P.area(xs, fq, { color: "blue", alpha: 0.18 }); if (pw > 0) P.line(xs, fp, { color: "ink2", dash: [5, 4], width: 1.8 }); if (fl) P.line(xs, fl, { color: "orange", width: 1.8 }); P.line(xs, fq, { color: "blue", width: 2.6 });
+    P.area(xs, fq, { color: "blue", alpha: 0.18 }); P.line(xs, fp, { color: "ink2", dash: [5, 4], width: 1.8 }); if (fl) P.line(xs, fl, { color: "orange", width: 1.8 }); P.line(xs, fq, { color: "blue", width: 2.6 });
     const c0 = D.beta.q(0.025, a1, b1), c1 = D.beta.q(0.975, a1, b1), mean = a1 / (a1 + b1);
     P.hbar(top * 0.04, c0, c1, { color: "blue", width: 3, mid: mean, r: 5 });
     P.legend([{ label: "prior: belief before the data", color: "ink2", kind: "dash" }, { label: "likelihood: what the data alone say", color: "orange" }, { label: "posterior: belief after the data", color: "blue" }]);
     P.hover(h => ({ x: h.x, title: "rate " + pct(h.x, 1), rows: [["probability the rate is below this", pct(D.beta.cdf(h.x, a1, b1), 1), "blue"], ["above this", pct(D.beta.sf(h.x, a1, b1), 1)]] }));
-    const w = n / (n + pw || 1);
+    const w = n / ((n + a + b) || 1);                                 // a + b is what the prior is worth: the slider value, or 2 for the flat prior
     L.set("obs", n ? pct(k / n) + " (" + k + " of " + n + ")" : "no data"); L.set("pm", pct(mean)); L.set("ci", pct(c0) + " to " + pct(c1)); L.set("w", pct(w, 0)); L.set("p5", pct(D.beta.sf(0.05, a1, b1), 0));
-    L.say(n === 0 ? "No data yet: the posterior is the prior." : pw === 0 ? "With a prior that is worth nothing, the posterior simply follows the data." : `The data say ${pct(k / n, 1)}, the prior said ${pct(pm, 1)}. The posterior mean, ${pct(mean, 1)}, lies between them: ${pct(w, 0)} of the way from the prior towards the data, because the data are ${n} visitors and the prior is worth ${pw}. The rate lies between ${pct(c0, 1)} and ${pct(c1, 1)} with 95 % probability.`);
+    L.say(n === 0 ? "No data yet: the posterior is the prior." : pw === 0 ? `A prior worth 0 visitors is replaced by the flat prior, under which every rate is equally plausible. It still counts like two visitors (one who bought, one who left), so the posterior mean, ${pct(mean, 1)}, differs slightly from the observed ${pct(k / n, 1)}, and the blue curve coincides with the orange one. The rate lies between ${pct(c0, 1)} and ${pct(c1, 1)} with 95 % probability.` : `The data say ${pct(k / n, 1)}, the prior said ${pct(pm, 1)}. The posterior mean, ${pct(mean, 1)}, lies between them: ${pct(w, 0)} of the way from the prior towards the data, because the data are ${n} visitors and the prior is worth ${pw}. The rate lies between ${pct(c0, 1)} and ${pct(c1, 1)} with 95 % probability.`);
   },
   read: T`<p>Across: possible values of the true conversion rate. Height: how plausible each value is. The blue curve is always “in between” the dashed prior and the orange likelihood, and narrower than both. The bar at the bottom is the 95 % credible interval with the posterior mean.</p>`,
   tryit: ["Default: 3 of 40, against a prior worth 100 visitors at 4 %. Where does the blue curve sit?", "Press “One more visitor: buys” ten times. Watch the blue curve move with every sale.", "Raise the visitors to 600 and the purchases to 45 (the same 7.5 %). What has happened to the influence of the prior?", "Set the prior weight to 0. What is the posterior now?"],

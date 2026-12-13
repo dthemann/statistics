@@ -1,6 +1,6 @@
 # Statistics Visual Lab
 
-The interactive companion to the notebooks of this repository: 17 units, one per notebook, with 85 labs, 70 formulas explained symbol by symbol, a self-check per unit, a method chooser, a glossary and a study plan. How it fits together with the notebooks is described in [`../COURSE.md`](../COURSE.md).
+The interactive companion to the notebooks of this repository: 17 units, one per notebook, with 102 labs, 82 formulas explained symbol by symbol, a self-check per unit, a method chooser, a glossary and a study plan. How it fits together with the notebooks is described in [`../COURSE.md`](../COURSE.md).
 
 ## Viewing it
 
@@ -46,6 +46,8 @@ SVL.lab("u06-coin", { title: "…", lead: "…", controls: [R(id, label, min, ma
 ```
 
 In the text, `\( … \)` and `\[ … \]` enclose TeX, `[[term]]` links a glossary term, and `\p{key}{…}` inside a formula marks the part that the explanation with the same key belongs to. A lab is tagged "simulated data" unless it sets `simulated: false` (a calculator or drawing without data), `"real"` (published data) or another label.
+
+Optional extras, used by the long unit 3: `<h2 data-toc="Short label">` gives a heading a short name in the jump list at the top of the page, `<h2 class="grp">` marks a heading that opens a group of sections, `<aside class="story">` is the box for a scene, and `<dl class="facts">` is a fact sheet. A unit can set `plan: "…"` to add a note to its row in the study plan. In a plot, `equal: "fit"` gives both axes the same unit length while keeping both requested ranges visible.
 
 To check a change, open the page and look at the browser console: unknown glossary terms are reported there. A formula that cannot be typeset is shown as plain TeX.
 

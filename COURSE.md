@@ -1,11 +1,11 @@
-# Study guide: 17 weeks of statistics
+# Study guide: 19 weeks of statistics
 
 This guide combines the two halves of the course:
 
-* the **notebooks** in this repository (`01_…` to `17_…`, with worked solutions in `solutions/`), where you compute, simulate and solve exercises in Python, and
-* the **Statistics Visual Lab** in [`docs/`](docs/), an interactive course in the browser. Each of its 17 units explains the ideas of one notebook in plain language, with labs you can change and with every formula taken apart symbol by symbol.
+* the **notebooks** in this repository (`01_…` to `19_…`, with worked solutions in `solutions/`), where you compute, simulate and solve exercises in Python, and
+* the **Statistics Visual Lab** in [`docs/`](docs/), an interactive course in the browser. Each of its 19 units explains the ideas of one notebook in plain language, with labs you can change and with every formula taken apart symbol by symbol.
 
-The pace is **one topic per week**. Weeks 1 to 13 follow the thirteen core notebooks; weeks 14 to 17 are four extension modules.
+The pace is **one topic per week**. Weeks 1 to 13 follow the thirteen core notebooks; weeks 14 to 19 are six extension modules.
 
 ## How one week works
 
@@ -26,9 +26,9 @@ The Visual Lab keeps track of what you have done (page *Study plan*), in the bro
 * **On the web:** once GitHub Pages is switched on for this repository (*Settings → Pages → Deploy from a branch → `main`, folder `/docs`*), the course is served at `https://dthemann.github.io/statistics/`.
 * **From a clone:** open `docs/index.html` in a browser. No installation and no build step are needed; an internet connection is needed only for the typesetting of the formulas.
 
-Besides the 17 units it contains a page on **how to read formulas**, a **method chooser** (which method for which question), a **glossary** and a list of **traps**.
+Besides the 19 units it contains a page on **how to read formulas**, a **method chooser** (which method for which question), a **glossary** and a list of **traps**.
 
-## The 17 weeks at a glance
+## The 19 weeks at a glance
 
 | Week | Part | Visual Lab unit | Notebook | Labs | Exercises |
 |---|---|---|---|---|---|
@@ -49,8 +49,10 @@ Besides the 17 units it contains a page on **how to read formulas**, a **method 
 | 15 | V · Extensions | Cause and effect | [`15_causal_inference`](15_causal_inference.ipynb) | 5 | 15.1–15.5 |
 | 16 | V · Extensions | Data in groups | [`16_mixed_models`](16_mixed_models.ipynb) | 4 | 16.1–16.5 |
 | 17 | V · Extensions | Many variables at once | [`17_multivariate_methods`](17_multivariate_methods.ipynb) | 4 | 17.1–17.5 |
+| 18 | V · Extensions | Gaps in the data | [`18_missing_data`](18_missing_data.ipynb) | 5 | 18.1–18.5 |
+| 19 | V · Extensions | No worse, and all the evidence together | [`19_equivalence_meta_analysis`](19_equivalence_meta_analysis.ipynb) | 7 | 19.1–19.5 |
 
-Weeks 14 to 17 can be taken in any order. Each of them needs weeks 1 to 11; week 16 also refers to the shrinkage idea of week 12.
+Weeks 14 to 19 can be taken in any order. Each of them needs weeks 1 to 11. Week 16 also refers to the shrinkage idea of week 12, and weeks 18 and 19 are easier after week 16 (mixed models).
 
 ## Week by week
 
@@ -154,7 +156,7 @@ Formulas taken apart: Two kinds of error in one number; Maximum-likelihood estim
 
 *Could this result be nothing but chance?*
 
-**1. Play — Visual Lab, unit 6 (about 60 minutes).** Labs: The p-value is a tail area; t counts standard errors; α, β and power in one picture; The same study, two thousand times; Paired data: let every van be its own control; A test made of shuffles; Is it real? Is it big enough?.
+**1. Play — Visual Lab, unit 6 (about 60 minutes).** Labs: The p-value is a tail area; t counts standard errors; α, β and power in one picture; The same study, two thousand times; Paired data: let every van be its own control; A test made of shuffles; Is it real? Is it big enough?
 Formulas taken apart: The p-value; The one-sample t statistic; Welch's t statistic for two separate groups; The paired t statistic; The z statistic for two proportions; Cohen's d: the difference in units of spread.
 
 **2. Read and run — [`06_hypothesis_testing.ipynb`](06_hypothesis_testing.ipynb).** The logic of a test · One-sample $t$-test · Errors & power · Two independent groups: Student vs. Welch · Paired data · Proportions · Permutation tests · Statistical vs. practical significance · What a p-value is not · Which test when?.
@@ -288,7 +290,7 @@ Formulas taken apart: Bayes' theorem for an unknown quantity; Updating a share: 
 
 *What changes when the data come in order, one day or month after another?*
 
-**1. Play — Visual Lab, unit 13 (about 55 minutes).** Labs: Take a series apart; How much does the past know?; The right window makes the rhythm vanish; Two unrelated series that “move together”; Does the clever method beat the naive one?.
+**1. Play — Visual Lab, unit 13 (about 55 minutes).** Labs: Take a series apart; How much does the past know?; The right window makes the rhythm vanish; Two unrelated series that “move together”; Does the clever method beat the naive one?
 Formulas taken apart: Autocorrelation at lag k; Exponential smoothing; Mean absolute error of a forecast.
 
 **2. Read and run — [`13_time_series.ipynb`](13_time_series.ipynb).** Anatomy of a time series · Autocorrelation · Smoothing · Decomposition · Stationarity & spurious regression · ACF & PACF signatures · (S)ARIMA models · Evaluating forecasts.
@@ -378,6 +380,46 @@ Formulas taken apart: A principal component is a weighted sum; Explained varianc
 * **17.5** How many numbers does a handwritten digit need? (real data) — *PCA as compression* (Image data)
 
 **After this week you can** explain a principal component as a weighted sum that captures as much variation as possible; read explained variance, a scree plot and the weights of a component; say why variables must usually be standardised first; explain how k-means forms clusters, and what it assumes; read a dendrogram and cut it into clusters; judge a cluster solution critically: clusters are always found, whether they exist or not.
+
+### Week 18 — Gaps in the data
+
+*What do the values you do not have do to the answers you get, and what can be done about them?*
+
+**1. Play — Visual Lab, unit 18 (about 60 minutes).** Labs: How fast complete rows disappear; Three reasons for a gap; Five ways to handle the same gaps; Rubin's rules at work; How much worse would the dropouts have to be?
+Formulas taken apart: How many rows stay complete; Rubin's rules: the total uncertainty; Fraction of missing information; Delta adjustment.
+
+**2. Read and run — [`18_missing_data.ipynb`](18_missing_data.ipynb).** How much is missing, and where? · Why it is missing: MCAR, MAR, MNAR · Complete-case analysis · Filling in once · Multiple imputation and Rubin's rules · Several incomplete variables: chained equations · Missing not at random: sensitivity analysis · Prediction is different, and a checklist.
+
+**3. Do — exercises** (solutions: [`solutions/18_missing_data_solutions.ipynb`](solutions/18_missing_data_solutions.ipynb)):
+
+* **18.1** How many survey respondents can we actually use? — *Missing-data patterns and weighting* (Market research)
+* **18.2** Why did the correlation shrink? — *Single imputation* (Health data)
+* **18.3** How large is the market when small pharmacies report less often? — *Multiple imputation and Rubin's rules* (Market data)
+* **18.4** Dropouts in a blood-pressure trial — *Last observation carried forward vs multiple imputation* (Clinical trial)
+* **18.5** Would the result survive if the dropouts did worse? — *Tipping-point analysis* (Digital health)
+
+**After this week you can** count what is missing, in which pattern, and spot codes that stand for missing values; tell the three mechanisms apart: missing completely at random, at random, and not at random; say when dropping incomplete rows gives the right answer and what it costs; explain why filling in a single value gives false precision or bias; explain multiple imputation and combine its results with Rubin's rules; run a sensitivity analysis with a delta adjustment and read its tipping point; handle gaps in a prediction model, where other rules apply.
+
+### Week 19 — No worse, and all the evidence together
+
+*How do you show that something is the same or no worse, and how do you combine several studies of the same question?*
+
+**1. Play — Visual Lab, unit 19 (about 75 minutes).** Labs: Bioequivalence: does the generic pass?; One interval, four answers; Why a sloppy trial helps a non-inferiority claim; The 13 BCG vaccine trials; What I² measures, and what it does not; Distance from the equator explains the BCG trials; The studies that never appeared.
+Formulas taken apart: Two one-sided tests for equivalence; Non-inferiority; Inverse-variance pooling (common effect); Heterogeneity: Q and I²; Random effects and the prediction interval; The non-inferiority margin.
+
+*Plan for this week:* A long session, about 1 h 15 min. In the notebook, sections 1 to 3 repeat what the session showed and can be read quickly.
+
+**2. Read and run — [`19_equivalence_meta_analysis.ipynb`](19_equivalence_meta_analysis.ipynb).** "Not significant" is not "the same" · Equivalence: margins and two one-sided tests · One interval, four answers · Non-inferiority · How many observations? · Combining studies: the common-effect meta-analysis · When studies disagree: heterogeneity and random effects · Missing studies: funnel plots and publication bias · Where a non-inferiority margin comes from.
+
+**3. Do — exercises** (solutions: [`solutions/19_equivalence_meta_analysis_solutions.ipynb`](solutions/19_equivalence_meta_analysis_solutions.ipynb)):
+
+* **19.1** Can the cheaper analyser replace the old one? — *Equivalence (TOST) and agreement* (Laboratory)
+* **19.2** Is a video consultation as good as a visit? — *Non-inferiority of proportions* (Health services)
+* **19.3** One checkout change, eight countries — *Common and random effects* (E-commerce)
+* **19.4** Why does the BCG vaccine protect in some places and not in others? (real data) — *Meta-regression* (Public health)
+* **19.5** What do 24 published studies of a sales training really show? — *Funnel plot and Egger's test* (Evidence review)
+
+**After this week you can** explain why a non-significant difference is not evidence of no difference; test equivalence with a margin and two one-sided tests, or with a 90 % confidence interval; read one confidence interval against zero and against a margin: better, equivalent, non-inferior, inconclusive; judge a non-inferiority comparison, including why sloppiness favours the claim; combine studies with inverse-variance weights and read a forest plot; measure heterogeneity (Q, I², τ) and use random effects and a prediction interval; recognise publication bias in a funnel plot, and know the limits of Egger's test; explain where a non-inferiority margin comes from.
 
 ## Keeping what you learn
 

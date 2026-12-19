@@ -640,6 +640,61 @@ S.rocPoints = function (scores, labels) {        // returns points sorted by thr
 };
 S.bootstrapCI = function (data, stat, rng, B = 2000, conf = 0.95) { const vals = range(B, () => stat(rng.resample(data))).sort((a, b) => a - b); return { lo: S.quantileSorted(vals, (1 - conf) / 2), hi: S.quantileSorted(vals, 1 - (1 - conf) / 2), vals }; };
 
+/* ------------------------------------------------------------------ missing data: multiple imputation (units 18) */
+/** Cholesky factor (lower triangle) of a symmetric positive-definite matrix */
+S.chol = function (A) {
+  const n = A.length, Lm = range(n, () => range(n, () => 0));
+  for (let i = 0; i < n; i++) for (let j = 0; j <= i; j++) {
+    let s = A[i][j]; for (let k = 0; k < j; k++) s -= Lm[i][k] * Lm[j][k];
+    Lm[i][j] = i === j ? Math.sqrt(Math.max(s, 0)) : s / Lm[j][j];
+  }
+  return Lm;
+};
+/** one "proper" imputation from a normal linear model y ~ X fitted to the rows with miss[i] false:
+    draws sigma² and the coefficients from their posterior, then the missing y with noise. Returns a completed copy of y. */
+S.imputeDraw = function (y, X, miss, rng) {
+  const io = [], im = []; miss.forEach((m, i) => (m ? im : io).push(i));
+  const f = S.ols(io.map(i => X[i]), io.map(i => y[i])), df = f.df, p = X[0].length;
+  const s2 = f.s2 * df / rng.chisq(df), Lc = S.chol(f.XtXi.map(r => r.map(v => v * s2))), z = range(p, () => rng.norm());
+  const b = f.b.map((bj, j) => bj + sum(range(j + 1, k => Lc[j][k] * z[k]))), s = Math.sqrt(s2), out = y.slice();
+  im.forEach(i => { out[i] = dot(X[i], b) + rng.norm(0, s); });
+  return out;
+};
+/** Rubin's rules: pool m estimates (est) and their squared standard errors (vars) */
+S.rubin = function (est, vars) {
+  const m = est.length, q = S.mean(est), W = S.mean(vars), B = S.variance(est), T = W + (1 + 1 / m) * B;
+  const r = (1 + 1 / m) * B / W, df = B > 0 ? (m - 1) * (1 + 1 / r) ** 2 : Infinity;
+  return { m, est: q, W, B, T, se: Math.sqrt(T), df, fmi: (1 + 1 / m) * B / T };
+};
+
+/* ------------------------------------------------------------------ meta-analysis (unit 19) */
+/** inverse-variance meta-analysis of effects y with squared standard errors v:
+    common effect, heterogeneity (Q, I², DerSimonian–Laird tau²), random effects and the prediction interval */
+S.meta = function (y, v, level = 0.95) {
+  const k = y.length, w = v.map(a => 1 / a), sw = sum(w), ce = sum(y.map((a, i) => w[i] * a)) / sw, seCE = Math.sqrt(1 / sw);
+  const Q = sum(y.map((a, i) => w[i] * (a - ce) ** 2)), df = k - 1, I2 = Q > df ? (Q - df) / Q : 0;
+  const tau2 = Math.max(0, (Q - df) / (sw - sum(w.map(a => a * a)) / sw));
+  const ws = v.map(a => 1 / (a + tau2)), sws = sum(ws), re = sum(y.map((a, i) => ws[i] * a)) / sws, seRE = Math.sqrt(1 / sws);
+  const z = D.norm.q(1 - (1 - level) / 2), tq = k > 2 ? D.t.q(1 - (1 - level) / 2, k - 2) : NaN, h = tq * Math.sqrt(tau2 + seRE * seRE);
+  return { k, w, ws, ce, seCE, ciCE: [ce - z * seCE, ce + z * seCE], Q, df, pQ: D.chi2.sf(Q, df), I2, tau2, re, seRE, ciRE: [re - z * seRE, re + z * seRE], pi: [re - h, re + h] };
+};
+/** random-effects meta-regression on one moderator x; residual tau² by the method of moments */
+S.metareg = function (y, v, x) {
+  const k = y.length, X = x.map(a => [1, a]), w = v.map(a => 1 / a), fe = S.ols(X, y, w), QE = fe.rss;
+  const A = [[0, 0], [0, 0]], A2 = [[0, 0], [0, 0]];
+  X.forEach((r, i) => { for (let a = 0; a < 2; a++) for (let b = 0; b < 2; b++) { A[a][b] += w[i] * r[a] * r[b]; A2[a][b] += w[i] * w[i] * r[a] * r[b]; } });
+  const M = S.matmul(S.inv(A), A2), tr = sum(w) - (M[0][0] + M[1][1]), tau2 = Math.max(0, (QE - (k - 2)) / tr);
+  const ws = v.map(a => 1 / (a + tau2)), Bm = [[0, 0], [0, 0]], c = [0, 0];
+  X.forEach((r, i) => { for (let a = 0; a < 2; a++) { c[a] += ws[i] * r[a] * y[i]; for (let b = 0; b < 2; b++) Bm[a][b] += ws[i] * r[a] * r[b]; } });
+  const cov = S.inv(Bm), b = [cov[0][0] * c[0] + cov[0][1] * c[1], cov[1][0] * c[0] + cov[1][1] * c[1]], se = [Math.sqrt(cov[0][0]), Math.sqrt(cov[1][1])];
+  return { b, se, cov, tau2, QE, z: b[1] / se[1], p: 2 * D.norm.sf(Math.abs(b[1] / se[1])), ws };
+};
+/** Egger's regression test for funnel asymmetry: y/se on 1/se; returns the intercept, its standard error and p-value */
+S.egger = function (y, se) {
+  const f = S.ols(se.map(s => [1, 1 / s]), y.map((a, i) => a / se[i]));
+  return { b0: f.b[0], se0: f.se[0], p: f.p[0], slope: f.b[1] };
+};
+
 root.SVLStats = S;
 if (typeof module !== "undefined" && module.exports) module.exports = S;
 })(typeof globalThis !== "undefined" ? globalThis : this);

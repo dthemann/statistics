@@ -71,6 +71,18 @@ for (const r of ref.beta) { arr(`beta.pdf`, r.x.map(x => D.beta.pdf(x, r.a, r.b)
     for (let i = 0; i < lab.length; i++) for (let j = 0; j < i; j++) if ((lab[i] === lab[j]) !== (want[i] === want[j])) same = false;
     checks++; if (!same) { fails++; console.log("FAIL cutree " + mth); } } }
 
+{ const M = ref.meta;
+  for (const key of ["bcg", "sim"]) { const r = M[key], m = S.meta(r.y, r.v);
+    close(`meta.${key}.ce`, m.ce, r.ce, 1e-10); close(`meta.${key}.seCE`, m.seCE, r.seCE, 1e-10); close(`meta.${key}.re`, m.re, r.re, 1e-10); close(`meta.${key}.seRE`, m.seRE, r.seRE, 1e-10);
+    close(`meta.${key}.tau2`, m.tau2, r.tau2, 1e-10, 1e-14); close(`meta.${key}.Q`, m.Q, r.Q, 1e-10); close(`meta.${key}.I2`, m.I2, r.I2, 1e-10, 1e-14); arr(`meta.${key}.pi`, m.pi, r.pi, 1e-8); }
+  const mr = S.metareg(M.bcg.y, M.bcg.v, M.lat); arr("metareg.b", mr.b, M.reg_b, 1e-9); arr("metareg.se", mr.se, M.reg_se, 1e-9); close("metareg.tau2", mr.tau2, M.reg_tau2, 1e-9);
+  const e = S.egger(M.egger.y, M.egger.se); close("egger.b0", e.b0, M.egger.b0, 1e-9); close("egger.se0", e.se0, M.egger.se0, 1e-9); close("egger.p", e.p, M.egger.p, 1e-7);
+  const rb = S.rubin(M.rubin.q, M.rubin.u); close("rubin.est", rb.est, M.rubin.est, 1e-12); close("rubin.T", rb.T, M.rubin.T, 1e-10); close("rubin.df", rb.df, M.rubin.df, 1e-9); close("rubin.fmi", rb.fmi, M.rubin.fmi, 1e-10); }
+// imputation draws: with nothing to learn from but the model, completed values must reproduce the model's mean and spread
+{ const r = S.rng(777), n = 4000, X = S.range(n, () => [1, r.norm(0, 1)]), y = X.map(x => 2 + 3 * x[1] + r.norm(0, 1.5)), miss = X.map(() => r.u() < 0.4);
+  const out = S.imputeDraw(y, X, miss, r), im = out.filter((_, i) => miss[i]), xm = X.filter((_, i) => miss[i]), res = im.map((v, i) => v - 2 - 3 * xm[i][1]);
+  checks += 2; if (Math.abs(S.mean(res)) > 0.15) { fails++; console.log("FAIL imputeDraw mean " + S.mean(res)); } if (Math.abs(S.sd(res) - 1.5) > 0.1) { fails++; console.log("FAIL imputeDraw sd " + S.sd(res)); } }
+
 // random-number generators: moments of large seeded samples against theory (4 standard errors)
 { const r = S.rng(12345), N = 200000, mom = (f, mu, v, name) => { const xs = S.range(N, f), m = S.mean(xs), s2 = S.variance(xs); checks += 2;
     if (Math.abs(m - mu) > 4 * Math.sqrt(v / N)) { fails++; console.log(`FAIL rng ${name} mean ${m} vs ${mu}`); }

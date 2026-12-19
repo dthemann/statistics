@@ -1,6 +1,6 @@
 # Statistics Visual Lab
 
-The interactive companion to the notebooks of this repository: 17 units, one per notebook, with 102 labs, 82 formulas explained symbol by symbol, a self-check per unit, a method chooser, a glossary and a study plan. How it fits together with the notebooks is described in [`../COURSE.md`](../COURSE.md).
+The interactive companion to the notebooks of this repository: 19 units, one per notebook, with 114 labs, 92 formulas explained symbol by symbol, a self-check per unit, a method chooser, a glossary and a study plan. How it fits together with the notebooks is described in [`../COURSE.md`](../COURSE.md).
 
 ## Viewing it
 
@@ -17,11 +17,11 @@ Progress (ticks, quiz answers) is stored in the browser's local storage. Nothing
 |---|---|
 | `index.html` | the page shell; loads the scripts below in order |
 | `assets/config.js` | repository and branch that the notebook links point to |
-| `assets/stats.js` | the statistics library used by the labs: distributions, tests, regression, GLMs, survival, mixed models, time series, PCA, clustering |
+| `assets/stats.js` | the statistics library used by the labs: distributions, tests, regression, GLMs, survival, mixed models, time series, PCA, clustering, multiple imputation, meta-analysis |
 | `assets/plot.js` | a small canvas plotting class (axes, marks, legends, hover, drag) |
 | `assets/app.js` | the application: routing, unit pages, labs, formula cards, quizzes, glossary, progress |
 | `assets/course.css` | styles, including light and dark colours |
-| `units/u01.js` … `units/u17.js` | one file per unit: text, formulas, labs, quiz, glossary terms, exercise list |
+| `units/u01.js` … `units/u19.js` | one file per unit: text, formulas, labs, quiz, glossary terms, exercise list |
 | `units/notation.js` | the page "How to read formulas" |
 | `units/reference.js` | the method chooser and the page "About this course" |
 | `units/data.js` | the small real data sets used by some labs |
@@ -55,7 +55,7 @@ To check a change, open the page and look at the browser console: unknown glossa
 
 ```bash
 cd docs
-node tests/run_tests.mjs          # compares assets/stats.js with stored reference values: 1,546 checks
+node tests/run_tests.mjs          # compares assets/stats.js with stored reference values: 1,578 checks
 python tests/reference.py         # regenerates tests/reference.json (needs scipy, statsmodels, scikit-learn)
 ```
 

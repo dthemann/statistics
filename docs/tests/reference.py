@@ -110,5 +110,27 @@ ref["mv"] = {"X": Xm.tolist(), "eig": L(ev[0][::-1]), "pca_ratio": L(pc.explaine
              "Xh": Xh.tolist(), "link": {mth: L(linkage(Xh, method=mth)[:, 2]) for mth in ["single", "complete", "average", "ward"]},
              "cut3": {mth: fcluster(linkage(Xh, method=mth), 3, criterion="maxclust").tolist() for mth in ["single", "complete", "average", "ward"]}}
 
+# ---- meta-analysis, meta-regression, Egger's test, Rubin's rules (units 18 and 19); a generator of their own keeps the values above unchanged
+from statsmodels.stats.meta_analysis import combine_effects
+rng2 = np.random.default_rng(20261220)
+bcg = np.array([[4, 119, 11, 128], [6, 300, 29, 274], [3, 228, 11, 209], [62, 13536, 248, 12619], [33, 5036, 47, 5761], [180, 1361, 372, 1079], [8, 2537, 10, 619],
+                [505, 87886, 499, 87892], [29, 7470, 45, 7232], [17, 1699, 65, 1600], [186, 50448, 141, 27197], [5, 2493, 3, 2338], [27, 16886, 29, 17825]], float)
+lat = np.array([44, 55, 42, 52, 13, 44, 19, 13, 27, 42, 18, 33, 33], float)
+a_, b_, c_, d_ = bcg.T; yb = np.log((a_ / (a_ + b_)) / (c_ / (c_ + d_))); vb = 1 / a_ - 1 / (a_ + b_) + 1 / c_ - 1 / (c_ + d_)
+ym2 = rng2.normal(.3, .25, 9) + rng2.normal(0, .1, 9); vm2 = rng2.uniform(.005, .05, 9)
+def meta_ref(y, v):
+    r = combine_effects(y, v, method_re="chi2"); f = r.summary_frame(); k = len(y); w = 1 / v; ce = (w * y).sum() / w.sum(); Q = (w * (y - ce) ** 2).sum()
+    tq = stats.t.ppf(.975, k - 2); re, se_re = f.loc["random effect", "eff"], f.loc["random effect", "sd_eff"]
+    return {"y": L(y), "v": L(v), "ce": float(f.loc["fixed effect", "eff"]), "seCE": float(f.loc["fixed effect", "sd_eff"]), "re": float(re), "seRE": float(se_re),
+            "tau2": float(r.tau2), "Q": float(Q), "I2": float(max(0, (Q - (k - 1)) / Q)), "pi": [float(re - tq * np.sqrt(r.tau2 + se_re ** 2)), float(re + tq * np.sqrt(r.tau2 + se_re ** 2))]}
+Xr = np.column_stack([np.ones(len(yb)), lat]); W = np.diag(1 / vb); fe = sm.WLS(yb, Xr, weights=1 / vb).fit(); QE = ((1 / vb) * fe.resid ** 2).sum()
+P = W - W @ Xr @ np.linalg.inv(Xr.T @ W @ Xr) @ Xr.T @ W; t2r = max(0, (QE - (len(yb) - 2)) / np.trace(P))
+Ws = 1 / (vb + t2r); covr = np.linalg.inv(Xr.T @ (Ws[:, None] * Xr)); br = covr @ Xr.T @ (Ws * yb)
+ye, se_e = rng2.normal(.2, .3, 20), rng2.uniform(.05, .4, 20); eg = sm.OLS(ye / se_e, sm.add_constant(1 / se_e)).fit()
+qs, us = rng2.normal(10, .3, 12), rng2.uniform(.08, .12, 12); mq = len(qs); Bq = qs.var(ddof=1); Wq = us.mean(); Tq = Wq + (1 + 1 / mq) * Bq
+ref["meta"] = {"bcg": meta_ref(yb, vb), "sim": meta_ref(ym2, vm2), "lat": L(lat), "reg_b": L(br), "reg_se": L(np.sqrt(np.diag(covr))), "reg_tau2": float(t2r),
+               "egger": {"y": L(ye), "se": L(se_e), "b0": float(eg.params[0]), "se0": float(eg.bse[0]), "p": float(eg.pvalues[0])},
+               "rubin": {"q": L(qs), "u": L(us), "est": float(qs.mean()), "T": float(Tq), "df": float((mq - 1) * (1 + Wq / ((1 + 1 / mq) * Bq)) ** 2), "fmi": float((1 + 1 / mq) * Bq / Tq)}}
+
 pathlib.Path(__file__).with_name("reference.json").write_text(json.dumps(ref))
 print("reference.json written:", len(json.dumps(ref)), "bytes")

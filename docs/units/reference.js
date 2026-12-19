@@ -4,7 +4,7 @@
 const T = String.raw;
 
 SVL.chooser = {
-  goals: [["describe", "Describe one variable"], ["estimate", "Estimate a value"], ["compare2", "Compare two groups"], ["compare3", "Compare three or more groups"], ["relate", "Relate two variables"], ["predict", "Explain or predict from several variables"], ["time", "Durations and data over time"], ["cause", "Find the effect of an action"], ["structure", "Find structure in many variables"], ["plan", "Plan a study"]],
+  goals: [["describe", "Describe one variable"], ["estimate", "Estimate a value"], ["compare2", "Compare two groups"], ["compare3", "Compare three or more groups"], ["relate", "Relate two variables"], ["predict", "Explain or predict from several variables"], ["time", "Durations and data over time"], ["cause", "Find the effect of an action"], ["structure", "Find structure in many variables"], ["gaps", "Handle missing values"], ["evidence", "Show “no worse”, or combine studies"], ["plan", "Plan a study"]],
   outcomes: [["num", "A measurement"], ["bin", "Yes or no"], ["count", "A count or a category"], ["dur", "Time until an event"]],
   rows: [
     /* describe */
@@ -57,6 +57,16 @@ SVL.chooser = {
     { goal: "structure", outcome: "num", when: "Looking for groups of similar cases", method: "k-means or hierarchical clustering", note: "Standardise first. Compare several numbers of clusters and several starts; check that the groups are stable and useful.", unit: 17 },
     /* plan */
     { goal: "plan", outcome: "num", when: "How many observations?", method: "Power analysis for a difference in means", note: "Fix the smallest difference worth detecting, the significance level and the power; the sample size follows.", unit: 8 },
+    /* missing values */
+    { goal: "gaps", outcome: "any", when: "Few gaps, or gaps that depend only on the explanatory variables of a regression", method: "Complete-case analysis, after counting and comparing", note: "Count what is missing and compare cases with and without values first. For a mean or a share, gaps related to the value bias the result.", unit: 18 },
+    { goal: "gaps", outcome: "any", when: "Gaps that depend on recorded variables", method: "Multiple imputation with Rubin's rules", note: "Put the outcome and every variable that predicts the gaps into the imputation model. Never analyse a single filled-in data set as if it were measured.", alt: "weighting the complete cases by the inverse of their probability of being observed", unit: 18 },
+    { goal: "gaps", outcome: "any", when: "Gaps that may depend on the missing values themselves", method: "Delta adjustment and tipping-point analysis", note: "Report how large a departure from 'missing at random' would change the conclusion, in the units of the outcome.", unit: 18 },
+    { goal: "gaps", outcome: "any", when: "Gaps in the inputs of a prediction model", method: "Fill from the training data and add a missing indicator", note: "The gap itself can carry information. Compute fill values on the training data only.", unit: 18 },
+    /* equivalence, non-inferiority, synthesis */
+    { goal: "evidence", outcome: "num", when: "Show that two products or methods are practically the same", method: "Equivalence test: two one-sided tests, or the 90 % interval inside ±Δ", note: "Fix the margin in advance. To judge single measurements, add limits of agreement.", unit: 19 },
+    { goal: "evidence", outcome: "bin", when: "Show that a new option is not much worse", method: "Non-inferiority: the 95 % interval of new − standard lies above −M", note: "Justify the margin from the standard's effect over placebo. Report intention-to-treat and per-protocol results.", unit: 19 },
+    { goal: "evidence", outcome: "any", when: "Several studies of the same question", method: "Meta-analysis: forest plot, random effects and a prediction interval", note: "Check heterogeneity (I², τ) and look for its causes with subgroups or meta-regression.", unit: 19 },
+    { goal: "evidence", outcome: "any", when: "Is the published evidence complete?", method: "Funnel plot, Egger's test and the most precise studies", note: "Search registries for unpublished studies. A non-significant Egger test does not clear a literature.", unit: 19 },
     { goal: "plan", outcome: "bin", when: "How long must the A/B test run?", method: "Power analysis for two proportions", note: "Small differences in small shares need very large samples. Do not stop early because the result looks good.", unit: 8 },
     { goal: "plan", outcome: "dur", when: "How many events?", method: "Events needed for a target hazard ratio", note: "Plan patients and follow-up so that the required number of events is reached.", unit: 14 },
     { goal: "plan", outcome: "any", when: "Treatment is given to whole groups", method: "Inflate the sample size by the design effect", note: "The number of groups matters more than the number of individuals in them.", unit: 16 },
@@ -69,8 +79,8 @@ SVL.page("about", {
   lead: "How it is organised, where the numbers come from, and what it does not do.",
   html: T`
 <h2>What this is</h2>
-<p>The Statistics Visual Lab is the interactive companion to the notebooks in the repository <code>dthemann/statistics</code>. Each of its 17 units belongs to one notebook. The unit explains the ideas with pictures you can change; the notebook is where you do the calculations yourself in Python and work through five exercises. Most labs use the scenario of one of the notebook's exercises, so that you meet the same problem twice: first as a picture, then as code.</p>
-<p>The intended pace is one unit per week: about an hour here, then three to five hours in the notebook. Units 14 to 17 go beyond the original 13 notebooks and come with four new notebooks.</p>
+<p>The Statistics Visual Lab is the interactive companion to the notebooks in the repository <code>dthemann/statistics</code>. Each of its 19 units belongs to one notebook. The unit explains the ideas with pictures you can change; the notebook is where you do the calculations yourself in Python and work through five exercises. Most labs use the scenario of one of the notebook's exercises, so that you meet the same problem twice: first as a picture, then as code.</p>
+<p>The intended pace is one unit per week: about an hour here, then three to five hours in the notebook. Units 14 to 19 go beyond the original 13 notebooks and come with six new notebooks.</p>
 
 <h2>How every unit is built</h2>
 <ul>
@@ -90,6 +100,7 @@ SVL.page("about", {
 <li>O-ring damage and launch temperature of the 23 space-shuttle flights before the Challenger accident: Dalal, Fowlkes and Hoadley, “Risk Analysis of the Space Shuttle”, <i>Journal of the American Statistical Association</i> 84 (1989).</li>
 <li>Remission times of 42 children with leukaemia treated with 6-mercaptopurine or placebo: Freireich and others, <i>Blood</i> 21 (1963).</li>
 <li>Chemical analyses of 178 wines from three grape varieties: Forina and others, distributed by the UCI Machine Learning Repository and with scikit-learn.</li>
+<li>Thirteen trials of the BCG vaccine against tuberculosis, with the latitude of each trial site: Colditz and others, “Efficacy of BCG vaccine in the prevention of tuberculosis: meta-analysis of the published literature”, <i>JAMA</i> 271 (1994).</li>
 </ul>
 <p>Anscombe's quartet (week 1) is marked <b>constructed data</b>: four artificial data sets published by F. J. Anscombe in <i>The American Statistician</i> 27 (1973) to show why data must be plotted.</p>
 <p>Labs without a mark are calculators or drawings of a formula; they contain no data.</p>
@@ -102,6 +113,7 @@ SVL.page("about", {
 <li>The labs are for understanding. For an analysis that matters, use the notebooks or a statistics package.</li>
 <li>Some labs use the simplest version of a method where packages offer refinements. The Cox model here handles tied event times by Breslow's method, and the mixed models are fitted by maximum likelihood, so results can differ in the second or third digit from a package that uses other defaults.</li>
 <li>The examples from pharmaceutical and market data are generic illustrations with invented numbers. They describe no particular product, company or data source.</li>
+<li>The meta-analyses of week 19 estimate the spread between studies by the DerSimonian–Laird method. Packages also offer restricted maximum likelihood and other estimators, which give slightly different numbers.</li>
 <li>The causal methods of week 15 rest on assumptions that data cannot prove. The labs make those assumptions true or false on purpose; in real data you do not get to choose.</li>
 </ul>
 

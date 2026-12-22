@@ -168,7 +168,7 @@ SVL.lab("u01-balance", {
     P.drag({ hit: p => { let b = null, bd = 16; x.forEach((v, i) => { const d = Math.hypot(P.X(v) - p.px, P.Y(0.52) - p.py); if (d < bd) { bd = d; b = i; } }); return b; }, move: (i, p) => { x[i] = Math.round(S.clamp(p.x, 20, hi)); L.redraw(); } });
     L.set("mean", fmt(mean, 1)); L.set("med", fmt(med, 1)); L.set("trim", fmt(S.trimmedMean(x, 0.1), 1)); L.set("sd", fmt(S.sd(x), 1)); L.set("iqr", fmt(S.iqr(x), 1));
     const gap = mean - med;
-    L.say(Math.abs(gap) < 3 ? "Mean and median almost agree: the salaries are spread fairly evenly around the middle. Either number describes a typical employee." : `The mean is ${fmt(Math.abs(gap), 1)} thousand euros ${gap > 0 ? "above" : "below"} the median. ` + (gap > 0 ? `Only ${x.filter(v => v > mean).length} of ${x.length} people earn more than the “average” salary. A job ad quoting the mean would describe almost nobody.` : "A few low values are pulling the mean down."));
+    L.say(Math.abs(gap) < 3 ? "Mean and median almost agree: the salaries are spread fairly evenly around the middle. Either number describes a typical employee." : `The mean is ${fmt(Math.abs(gap), 1)} thousand euros ${gap > 0 ? "above" : "below"} the median. ` + (gap > 0 ? `${x.filter(v => v > mean).length} of ${x.length} people earn more than the “average” salary. ` + (x.filter(v => v > mean).length <= 0.2 * x.length ? "A job ad quoting the mean would describe almost nobody." : "The mean is already higher than what the person in the middle earns.") : "A few low values are pulling the mean down."));
   },
   read: T`<p>Each grey dot is one person. The blue triangle is the mean: the point where the line would balance if every dot weighed the same. The orange line is the median: equally many dots on each side.</p>`,
   tryit: ["Drag the highest dot far to the right. Which marker follows it?", "Add the managing director. How many of the 13 people now earn more than the mean?", "Compare the two measures of spread in the readouts before and after: which one explodes?"],
@@ -268,7 +268,7 @@ SVL.lab("u01-outliers", {
     const c = [m - 3 * sd, m + 3 * sd], rb = [med - 3.5 * mad, med + 3.5 * mad], fc = v => v < c[0] || v > c[1], fr = v => v < rb[0] || v > rb[1];
     const F = L.P.full; F.begin([0, n], [-60, 140], { ylabel: "°C", xlabel: "reading number (one every 5 minutes)" });
     F.rect(0, c[0], n, c[1], { color: "blue", alpha: 0.13 }).rect(0, rb[0], n, rb[1], { color: "orange", alpha: 0.5 }).dots(idx, t, { color: "ink2", r: 1.8, ring: false });
-    F.legend([{ label: "classic band: mean ± 3 standard deviations", color: "blue", kind: "area" }, { label: "robust band: median ± 3.5 MAD", color: "orange", kind: "area" }]);
+    F.legend([{ label: "classic band: mean ± 3 standard deviations", color: "blue", kind: "area" }, { label: "robust band: median ± 3.5 scaled MAD", color: "orange", kind: "area" }]);
     const Z = L.P.zoom; Z.begin([0, n], [2, 12], { ylabel: "°C", xlabel: "reading number" });
     Z.hline(S.clamp(c[1], 2, 12), { color: "blue", dash: [6, 3], label: c[1] > 12 ? "classic limit is far above this chart (" + fmt(c[1], 0) + " °C)" : "classic upper limit" }).hline(rb[1], { color: "orange", dash: [6, 3], label: "robust upper limit" });
     Z.dots(idx, t, { color: idx.map(i => (kind[i] === 2 ? "orange" : "ink2")), r: idx.map(i => (kind[i] === 2 ? 3.5 : 2)), ring: false });

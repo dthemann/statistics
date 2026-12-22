@@ -404,7 +404,7 @@ Formulas taken apart: How many rows stay complete; Rubin's rules: the total unce
 
 *How do you show that something is the same or no worse, and how do you combine several studies of the same question?*
 
-**1. Play — Visual Lab, unit 19 (about 75 minutes).** Labs: Bioequivalence: does the generic pass?; One interval, four answers; Why a sloppy trial helps a non-inferiority claim; The 13 BCG vaccine trials; What I² measures, and what it does not; Distance from the equator explains the BCG trials; The studies that never appeared.
+**1. Play — Visual Lab, unit 19 (about 75 minutes).** Labs: Bioequivalence: does the generic pass?; One interval, several verdicts; Why a sloppy trial helps a non-inferiority claim; The 13 BCG vaccine trials; What I² measures, and what it does not; Distance from the equator explains the BCG trials; The studies that never appeared.
 Formulas taken apart: Two one-sided tests for equivalence; Non-inferiority; Inverse-variance pooling (common effect); Heterogeneity: Q and I²; Random effects and the prediction interval; The non-inferiority margin.
 
 *Plan for this week:* A long session, about 1 h 15 min. In the notebook, sections 1 to 3 repeat what the session showed and can be read quickly.

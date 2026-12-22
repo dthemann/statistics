@@ -25,9 +25,9 @@ SVL.unit({
     "explain where a non-inferiority margin comes from"
   ],
   html: T`
-<h2>"Not significant" is not "the same"</h2>
+<h2>“Not significant” is not “the same”</h2>
 <aside class="plain"><p>Every test so far asked whether two things <i>differ</i>. Many decisions need the opposite. A cheaper analyser should give the <i>same</i> readings as the old one. A generic tablet should act <i>like</i> the original. A tablet should work <i>no worse</i> than an injection. A large p-value shows none of this. It says only that the data are not surprising if there is no difference, and a small or noisy study is never surprising.</p>
-<p>The confidence interval makes the problem visible: it lists every difference compatible with the data. If it runs from "much worse" to "much better", the study has not shown that the two are alike. It has shown nothing.</p></aside>
+<p>The confidence interval makes the problem visible: it lists every difference compatible with the data. If it runs from “much worse” to “much better”, the study has not shown that the two are alike. It has shown nothing.</p></aside>
 <div data-predict="u19-p1"></div>
 <aside class="key"><p><i>Absence of evidence is not evidence of absence.</i> To show that two things are alike, say in advance how large a difference would matter, then show that the difference is smaller than that.</p></aside>
 
@@ -39,19 +39,19 @@ SVL.unit({
 <div data-lab="u19-tost"></div>
 <aside class="trap"><p>In an equivalence study imprecision counts <i>against</i> the claim. A difference test is the other way round: there, a small and noisy study simply fails to find a difference, and that failure is sometimes misread as proof of sameness. Putting the burden of proof on similarity prevents exactly this.</p></aside>
 
-<h2>One interval, four answers</h2>
+<h2>One interval, several verdicts</h2>
 <aside class="plain"><p>Draw the confidence interval of a difference next to two references: zero (no difference) and the margins (the smallest difference that matters). Where the interval lies relative to them gives the whole verdict. Superior, equivalent, non-inferior, inferior or inconclusive: one picture answers all of these questions, while a p-value answers only one.</p></aside>
 <div data-lab="u19-verdict"></div>
 
 <h2>Non-inferiority</h2>
-<aside class="plain"><p>A new treatment is often not meant to work better. It is meant to be easier (a tablet instead of an injection), cheaper or gentler, and it is good enough if it works <i>not much worse</i>. A <b>[[non-inferiority]]</b> comparison has a single margin M: the largest loss that would still be acceptable in exchange for the other advantages. The new treatment is non-inferior if the confidence interval for "new minus standard" lies entirely above −M.</p></aside>
+<aside class="plain"><p>A new treatment is often not meant to work better. It is meant to be easier (a tablet instead of an injection), cheaper or gentler, and it is good enough if it works <i>not much worse</i>. A <b>[[non-inferiority]]</b> comparison has a single margin M: the largest loss that would still be acceptable in exchange for the other advantages. The new treatment is non-inferior if the confidence interval for “new minus standard” lies entirely above −M.</p></aside>
 <div data-formula="u19-ni"></div>
 <aside class="plain"><p>Non-inferiority has pitfalls of its own:</p>
 <ul>
-<li><b>The margin</b> must be fixed before the study and justified. A generous margin makes any treatment "non-inferior".</li>
+<li><b>The margin</b> must be fixed before the study and justified. A generous margin makes any treatment “non-inferior”.</li>
 <li><b>Sloppiness helps the claim.</b> In a superiority trial, patients who do not take their treatment dilute the difference and make it <i>harder</i> to show superiority. In a non-inferiority trial the same dilution makes it <i>easier</i> to show non-inferiority, because everything that blurs the arms pushes the difference towards zero. The analysis of all patients as randomised (<b>[[intention to treat]]</b>) must therefore be complemented by the analysis of those treated as planned (<b>[[per protocol]]</b>), and both should agree.</li>
-<li><b>[[Assay sensitivity]].</b> The comparison means something only if the standard treatment worked as usual in this trial. If neither worked, both are "equally good".</li>
-<li><b>Creep.</b> If each new treatment is compared only with the previous "non-inferior" one, small losses can add up from generation to generation.</li>
+<li><b>[[Assay sensitivity]].</b> The comparison means something only if the standard treatment worked as usual in this trial. If neither worked, both are “equally good”.</li>
+<li><b>Creep.</b> If each new treatment is compared only with the previous “non-inferior” one, small losses can add up from generation to generation.</li>
 </ul></aside>
 <div data-lab="u19-ni"></div>
 
@@ -76,14 +76,14 @@ SVL.unit({
 <aside class="trap"><p>A non-significant Egger test does not clear a literature. The test has little power with a few dozen studies, and it is nearly blind to selection that strikes studies of every size alike. Search trial registries and regulatory documents for unpublished results, and compare the pooled estimate with that of the most precise studies.</p></aside>
 
 <h2>Where a non-inferiority margin comes from</h2>
-<aside class="plain"><p>"Not much worse than the standard" only helps if the standard itself is clearly better than nothing. The margin is therefore derived from a meta-analysis of the trials that compared the standard treatment with placebo. Its conservative end, the limit of the confidence interval closest to no effect, is called M₁: a new treatment that is no worse than the standard by more than M₁ still beats placebo. The margin actually used, M₂, is a fraction of it, often half: the new treatment must keep at least half of the standard's proven benefit.</p></aside>
+<aside class="plain"><p>“Not much worse than the standard” only helps if the standard itself is clearly better than nothing. The margin is therefore derived from a meta-analysis of the trials that compared the standard treatment with placebo. Its conservative end, the limit of the confidence interval closest to no effect, is called M₁: a new treatment that is no worse than the standard by more than M₁ still beats placebo. The margin actually used, M₂, is a fraction of it, often half: the new treatment must keep at least half of the standard's proven benefit.</p></aside>
 <div data-formula="u19-margin"></div>
 <p>The derivation rests on the <b>constancy assumption</b>: the standard treatment must work in the new trial's patients as well as it did in the old placebo-controlled trials. Changes in diagnosis, background care or patient populations erode this, which is one reason why margins are debated.</p>
 `,
   work: T`<p><b>Equivalence and synthesis in pharmaceutical and commercial work.</b></p>
 <ul>
-<li><b>Generics and biosimilars.</b> Approval rests on equivalence, not superiority: bioequivalence with the 80–125 % rule for generics, equivalence margins on clinical or pharmacodynamic endpoints for biosimilars. "No significant difference" is never the argument.</li>
-<li><b>New formulations and routes.</b> An oral or subcutaneous form, a longer dosing interval or a cheaper manufacturing site is usually tested for non-inferiority. Read the margin, its justification and both the intention-to-treat and per-protocol results before repeating a claim of "as effective as".</li>
+<li><b>Generics and biosimilars.</b> Approval rests on equivalence, not superiority: bioequivalence with the 80–125 % rule for generics, equivalence margins on clinical or pharmacodynamic endpoints for biosimilars. “No significant difference” is never the argument.</li>
+<li><b>New formulations and routes.</b> An oral or subcutaneous form, a longer dosing interval or a cheaper manufacturing site is usually tested for non-inferiority. Read the margin, its justification and both the intention-to-treat and per-protocol results before repeating a claim of “as effective as”.</li>
 <li><b>Method and data-source changes.</b> A new market-data provider, a new laboratory method or a revised patient-counting algorithm should be shown to agree with the old one within a margin agreed in advance, both on average and for individual values (limits of agreement, exercise 19.1).</li>
 <li><b>Evidence summaries.</b> Value dossiers and health-technology assessments combine trials; where treatments were never compared directly, network meta-analyses extend the same ideas to indirect comparisons through common comparators. Check the heterogeneity, the prediction interval and whether unpublished trials were searched.</li>
 <li><b>Tests across markets.</b> The same campaign, price change or website change tested in several countries is a small meta-analysis (exercise 19.3). Use random effects, report the prediction interval for a new market, and judge small markets in the light of the others instead of by their own noisy result.</li>
@@ -98,7 +98,7 @@ SVL.unit({
     { q: "Placebo-controlled trials show that the standard drug raises the response rate by 25 percentage points (95 % CI 20 to 30). Half of its effect may be lost. What is the non-inferiority margin?", options: ["25 points", "12.5 points", "10 points", "20 points"], answer: 2, why: "M₁ is the conservative end of the interval, 20 points; M₂ = 50 % of M₁ = 10 points." }
   ],
   traps: [
-    "Concluding 'no difference' or 'equivalent' from a non-significant test.",
+    "Concluding “no difference” or “equivalent” from a non-significant test.",
     "Choosing the equivalence or non-inferiority margin after seeing the data.",
     "Using the 95 % interval for a test of equivalence at the 5 % level (it is the 90 % interval).",
     "Accepting non-inferiority from an intention-to-treat analysis alone when adherence was poor.",
@@ -156,7 +156,7 @@ SVL.formula("u19-tost", {
   ],
   example: T`<p>\(\hat\theta = 0.8\), \(\operatorname{SE} = 0.6\), \(\Delta = 2\), 24 degrees of freedom (critical value 1.71).</p>
 <p>\(t_{\text{lower}} = (0.8 + 2)/0.6 = 4.67\), \(t_{\text{upper}} = (2 - 0.8)/0.6 = 2.0\). Both exceed 1.71: equivalent. The 90 % interval, \(0.8 \pm 1.71 \times 0.6\), runs from −0.23 to 1.83, inside ±2.</p>`,
-  why: T`<p>The burden of proof lies on similarity: the starting assumption is "not equivalent", and an imprecise study cannot overturn it.</p>`
+  why: T`<p>The burden of proof lies on similarity: the starting assumption is “not equivalent”, and an imprecise study cannot overturn it.</p>`
 });
 SVL.formula("u19-ni", {
   title: "Non-inferiority",
@@ -233,9 +233,9 @@ SVL.predict("u19-p2", { q: "Ten studies whose true effects differ with the same 
 
 /* ------------------------------------------------------------------ labs */
 SVL.lab("u19-verdict", {
-  title: "One interval, four answers",
+  title: "One interval, several verdicts",
   simulated: false,
-  lead: T`A confidence interval for the difference "new minus old" (positive = better), the zero line and a margin Δ of differences that do not matter. Move the interval and read the verdicts.`,
+  lead: T`A confidence interval for the difference “new minus old” (positive = better), the zero line and a margin Δ of differences that do not matter. Move the interval and read the verdicts.`,
   controls: [R("est", "Estimated difference", -8, 8, 0.5, 1.5), R("half", "Half-width of the interval", 0.5, 8, 0.5, 2), R("D", "Margin Δ", 1, 6, 0.5, 3)],
   plots: [{ id: "main", height: 170 }],
   stats: [["diff", "Different from zero?"], ["eq", "Equivalent (inside ±Δ)?"], ["ni", "Non-inferior (above −Δ)?"]],
@@ -362,9 +362,10 @@ SVL.lab("u19-hetero", {
     P.band([m.ciRE[0], m.re, m.ciRE[1]], [-1.6, -1.9, -1.6], [-1.6, -1.3, -1.6], { color: "orange", alpha: 0.9 });
     if (k > 2) P.hbar(-2.3, m.pi[0], m.pi[1], { color: "aqua", width: 3, cap: 4 });
     P.legend([{ label: "study estimate and 95 % interval", color: "blue" }, { label: "study's true effect", color: "orange", kind: "diamond" }, { label: "common effect", color: "blue", kind: "diamond" }, { label: "random effects", color: "orange", kind: "diamond" }, { label: "prediction interval", color: "aqua" }]);
+    const exI = L.s.tau ** 2 / (L.s.tau ** 2 + 2 / L.s.n);
     L.set("I2", pct(m.I2, 0)); L.set("tauh", fmt(Math.sqrt(m.tau2), 2) + " (true " + fmt(L.s.tau, 2) + ")"); L.set("ce", fmt(m.ce, 2) + " (" + fmt(m.ciCE[0], 2) + " to " + fmt(m.ciCE[1], 2) + ")");
     L.set("re", fmt(m.re, 2) + " (" + fmt(m.ciRE[0], 2) + " to " + fmt(m.ciRE[1], 2) + ")"); L.set("pi", k > 2 ? fmt(m.pi[0], 2) + " to " + fmt(m.pi[1], 2) : "needs 3 or more studies");
-    L.say(L.s.tau === 0 ? `The studies share one true effect. Whatever I² shows (${pct(m.I2, 0)}) is chance, and both models agree.` : `The true effects differ with τ = ${fmt(L.s.tau, 2)}. With about ${L.s.n} participants per group, I² is ${pct(m.I2, 0)}. ${L.s.n >= 500 ? "With studies this large, nearly all visible variation is real, so I² is high even for a modest τ." : "With small studies, much of the visible variation is chance, which hides the real differences: try larger studies with the same τ."}`);
+    L.say(L.s.tau === 0 ? `The studies share one true effect. Whatever I² shows (${pct(m.I2, 0)}) is chance, and both models agree.` : `The true effects differ with τ = ${fmt(L.s.tau, 2)}. With about ${L.s.n} participants per group, I² is ${pct(m.I2, 0)}${Math.abs(m.I2 - exI) > 0.12 ? ` in this draw; studies like these show about ${pct(exI, 0)} on average, and with so few studies I² itself is a rough estimate` : ""}. ${exI > 0.75 ? "Here most of the visible variation is real, so I² is high. That alone does not say whether the differences are large in practice; τ does." : exI < 0.5 ? "With studies this small for such a spread, much of the visible variation is chance, which hides the real differences: try larger studies with the same τ." : "Real differences and chance contribute about equally to what you see."}`);
   },
   read: T`<p>One row per study: the blue interval is what the study estimates, the orange diamond its true effect. At the bottom: the common-effect estimate (blue diamond), the random-effects estimate (orange diamond) and the prediction interval for a new study (aqua bar).</p>`,
   tryit: ["Keep τ = 0.15 and raise the study size from 100 to 2,000. What happens to I²? Did the true differences change?", "Set τ = 0. How often does I² come out above 0 anyway?", "With τ = 0.3 and 5 studies, how far apart are the two diamonds? How wide is the prediction interval?"],

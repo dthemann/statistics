@@ -220,13 +220,13 @@ SVL.lab("u02-warranty", {
     A.bars(prof, pr, { w: 46, maxw: 24, color: prof.map(v => (v >= 0 ? "blue" : "orange")) }).vline(0, { dash: false, color: "ink2" }).vline(ev, { label: "expected value " + fmt(ev, 1), left: true });
     prof.forEach((v, i) => A.text(v, pr[i], pct(pr[i], 0), { align: "center", dy: -6, color: "ink", size: 11.5 }));
     A.legend([{ label: "contract makes a profit", color: "blue", kind: "rect" }, { label: "contract makes a loss", color: "orange", kind: "rect" }]);
-    const Q = L.P.avg, w = Math.max(4 * sd / Math.sqrt(n), 3), lo = ev - w, hi = ev + w, h = S.hist(d, lo, hi, 40);
+    const Q = L.P.avg, w = Math.max(4 * sd / Math.sqrt(n), 3), lo = Math.min(ev - w, S.min(d) - 1), hi = ev + w, h = S.hist(d, lo, hi, 40);
     Q.begin([lo, hi], [0, Math.max(...h.counts) * 1.15], { xlabel: "average profit per contract in euros", ylabel: "simulated portfolios" });
     if (lo < 0) Q.rect(lo, 0, Math.min(0, hi), Math.max(...h.counts) * 1.15, { color: "orange", alpha: 0.14 });
     Q.hist(h, { color: "blue" }).vline(ev, { label: "expected value" }); if (lo < 0 && hi > 0) Q.vline(0, { dash: false, color: "ink2", label: "break-even", dy: 20 });
     const loss = d.filter(v => v < 0).length / d.length;
     L.set("ev", fmt(ev, 2) + " €"); L.set("sd1", fmt(sd, 2) + " €"); L.set("sdn", fmt(sd / Math.sqrt(n), 2) + " €"); L.set("loss", pct(loss));
-    L.say(T`With ${fmt(n, 0)} contract${n > 1 ? "s" : ""} the average profit per contract typically lands within about ${fmt(2 * sd / Math.sqrt(n), 2)} € of the expected ${fmt(ev, 2)} € (that is two standard deviations, \(2 \times ${fmt(sd, 0)} / \sqrt{${fmt(n, 0)}}\)). ` + (ev <= 0 ? "At this price the expected profit is not positive: more contracts only make the loss more certain." : loss > 0.02 ? `In ${pct(loss)} of the simulated portfolios the retailer still lost money overall.` : "A loss on the whole portfolio practically never occurs."));
+    L.say(T`With ${fmt(n, 0)} contract${n > 1 ? "s" : ""} the average profit per contract typically lands within about ${fmt(2 * sd / Math.sqrt(n), 2)} € of the expected ${fmt(ev, 2)} € (that is two standard deviations, \(2 \times ${fmt(sd, 0)} / \sqrt{${fmt(n, 0)}}\)). ` + (ev <= 0 ? "At this price the expected profit is not positive: more contracts only make the loss more certain." : loss > 0 ? `In ${loss < 0.001 ? "fewer than 0.1 %" : pct(loss)} of the simulated portfolios the retailer still lost money overall.` : "In none of the 3,000 simulated portfolios did the retailer lose money overall."));
   },
   read: T`<p>Left: four bars, one per possible outcome of a single contract; their height is the probability. Right: each simulated portfolio contributes one value, its average profit per contract; the bars count how often each value occurred.</p>`,
   tryit: ["Slide the number of contracts from 1 to 10,000. The expected value does not move. What does?", "Find the smallest portfolio for which a loss occurs in fewer than 1 % of simulations.", "Lower the price to €26. What does a large portfolio guarantee now?"],

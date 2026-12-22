@@ -43,7 +43,7 @@ SVL.unit({
 <h2>Intervals for a share</h2>
 <p>For a share, such as “412 of 500 customers are satisfied”, the textbook interval uses the same pattern: estimate plus or minus two standard errors.</p>
 <div data-formula="u05-wald"></div>
-<p>This simple interval, named after Abraham Wald, breaks down when the count is small or the share is near 0 % or 100 %. With zero defects in 60 parts it gives the absurd interval “0 % to 0 %”. A better recipe, the [[Wilson interval]], behaves as if two successes and two failures had been added to the data before computing, which pulls the interval gently towards the middle and keeps it sensible.</p>
+<p>This simple interval, named after Abraham Wald, breaks down when the count is small or the share is near 0 % or 100 %. With zero defects in 60 parts it gives the absurd interval “0 % to 0 %”. A better recipe, the [[Wilson interval]], behaves much as if two successes and two failures had been added to the data before computing, which pulls the interval gently towards the middle and keeps it sensible.</p>
 <div data-lab="u05-wilson"></div>
 <div data-formula="u05-rule3"></div>
 
@@ -181,7 +181,7 @@ SVL.lab("u05-tanks", {
     L.data = { A, B: Bb, C: Cc, first };
   },
   draw(L) {
-    const N = L.s.N, d = L.data, lo = N * 0.45, hi = N * 1.6;
+    const N = L.s.N, d = L.data, lo = L.s.k < 8 ? 0 : N * 0.45, hi = L.s.k < 8 ? N * 2 : N * 1.6;
     [["a", d.A, "blue"], ["b", d.B, "orange"], ["c", d.C, "aqua"]].forEach(([id, v, col]) => {
       const P = L.P[id], h = S.hist(v, lo, hi, 60), bias = S.mean(v) - N, rmse = Math.sqrt(S.mean(v.map(x => (x - N) ** 2)));
       P.begin([lo, hi], [0, Math.max(...h.counts) * 1.2], { yaxis: false, grid: false, xlabel: id === "c" ? "estimated number of tanks" : null });
@@ -298,11 +298,11 @@ SVL.lab("u05-wilson", {
     Q.begin([-0.05, 1], [0, 1], { yaxis: false, grid: false, xgrid: true, xfmt: v => pct(v, 0) });
     Q.rect(-0.05, 0, 0, 1, { color: "mute", alpha: 0.3 }).hbar(0.68, a[0], a[1], { color: "orange", width: 3, mid: k / n, shape: "square", r: 5 }).hbar(0.3, b[0], b[1], { color: "blue", width: 3, mid: k / n, r: 5 });
     L.set("wa", pct(a[0]) + " to " + pct(a[1])); L.set("wi", pct(b[0]) + " to " + pct(b[1])); L.set("minw", pct(Math.min(...cw))); L.set("mini", pct(Math.min(...ci)));
-    L.say(`For ${k} of ${n}: the simple interval is ${pct(a[0])} to ${pct(a[1])}` + (a[0] < 0 ? ", reaching into impossible negative shares" : k === 0 || k === n ? ", an interval of zero width that claims certainty" : "") + `. Wilson gives ${pct(b[0])} to ${pct(b[1])}. Across all possible true shares, the simple interval's hit rate falls as low as ${pct(Math.min(...cw), 0)}; Wilson's stays near the promised 95 %.`);
+    L.say(`For ${k} of ${n}: the simple interval is ${pct(a[0])} to ${pct(a[1])}` + (a[0] < 0 ? ", reaching into impossible negative shares" : k === 0 || k === n ? ", an interval of zero width that claims certainty" : "") + `. Wilson gives ${pct(b[0])} to ${pct(b[1])}. Across all possible true shares, the simple interval's hit rate falls as low as ${pct(Math.min(...cw), 0)} and averages ${pct(S.mean(cw), 0)}; Wilson's lowest is ${pct(Math.min(...ci), 0)}, at a few isolated shares, and its average is ${pct(S.mean(ci), 0)}.`);
   },
   read: T`<p>Top: for each possible true share (left to right), how often the interval would really contain it. A good method stays close to the 95 % line. The jagged shape comes from counts being whole numbers. Bottom: the two intervals for the result you entered; the grey zone left of 0 % is impossible.</p>`,
   tryit: ["Sample size 40, 0 successes. What does each method say?", "Where along the top chart is the simple interval worst? What kind of products or events have shares there?", "Raise the sample size to 200. Has the simple interval become safe everywhere?"],
-  shows: T`<p>The simple interval promises 95 % and delivers much less for rare events and small samples, which is exactly where intervals matter most. The Wilson interval costs nothing extra and keeps the promise.</p>`
+  shows: T`<p>The simple interval promises 95 % and delivers much less for rare events and small samples, which is exactly where intervals matter most. The Wilson interval costs nothing extra and keeps the promise on average, with only small dips.</p>`
 });
 
 SVL.lab("u05-boot", {
@@ -323,8 +323,8 @@ SVL.lab("u05-boot", {
     if (k >= 40) P.rect(c0, 0, c1, Math.max(6, ...h.counts) * 1.2, { color: "blue", alpha: 0.1 });
     P.hist(h, { color: "blue" }).vline(0, { dash: false, color: "ink2", label: "no lift" }).vline(L.obs, { label: "observed " + pct(L.obs, 0), dy: 20 });
     P.legend([{ label: "lift in each resample", color: "blue", kind: "rect" }, { label: "middle 95 % of the resamples", color: "blue", kind: "area" }]);
-    L.set("obs", "+" + pct(L.obs)); L.set("k", fmt(k, 0)); L.set("se", k > 20 ? pct(S.sd(bt)).replace(" %", " pts") : "–"); L.set("ci", k >= 40 ? pct(c0, 0) + " to " + pct(c1, 0) : "–"); L.set("neg", k ? pct(bt.filter(v => v <= 0).length / k) : "–");
-    L.say(!k ? `Control: €${fmt(S.sum(L.A) / 12000, 2)} per visitor from ${L.A.length} buyers. Variant: €${fmt(S.sum(L.Bv) / 12000, 2)} from ${L.Bv.length} buyers. That is a lift of ${pct(L.obs, 0)}. How much of it is luck? Draw a resample.` : k < 40 ? `Resample ${k}: 12,000 visitors drawn at random, with replacement, from each group's own 12,000. Control €${fmt(L.last[0], 2)}, variant €${fmt(L.last[1], 2)} per visitor: a lift of ${pct((L.last[1] - L.last[0]) / L.last[0], 0)}. The same data, reshuffled, give a different lift every time.` : `The observed lift is ${pct(L.obs, 0)}, but resampling the same data gives anything from ${pct(c0, 0)} to ${pct(c1, 0)}. ` + (c0 > 0 ? "The whole interval is above zero: the lift is very probably real, though its size is uncertain." : "The interval includes zero: a lift this large could well be luck. Revenue is dominated by a few very large orders, and whether they happen to fall into one group or the other decides the result."));
+    L.set("obs", (L.obs > 0 ? "+" : "") + pct(L.obs)); L.set("k", fmt(k, 0)); L.set("se", k > 20 ? pct(S.sd(bt)).replace(" %", " pts") : "–"); L.set("ci", k >= 40 ? pct(c0, 0) + " to " + pct(c1, 0) : "–"); L.set("neg", k ? pct(bt.filter(v => v <= 0).length / k) : "–");
+    L.say(!k ? `Control: €${fmt(S.sum(L.A) / 12000, 2)} per visitor from ${L.A.length} buyers. Variant: €${fmt(S.sum(L.Bv) / 12000, 2)} from ${L.Bv.length} buyers. That is a lift of ${pct(L.obs, 0)}. How much of it is luck? Draw a resample.` : k < 40 ? `Resample ${k}: 12,000 visitors drawn at random, with replacement, from each group's own 12,000. Control €${fmt(L.last[0], 2)}, variant €${fmt(L.last[1], 2)} per visitor: a lift of ${pct((L.last[1] - L.last[0]) / L.last[0], 0)}. The same data, drawn again with replacement, give a different lift every time.` : `The observed lift is ${pct(L.obs, 0)}, but resampling the same data gives anything from ${pct(c0, 0)} to ${pct(c1, 0)}. ` + (c0 > 0 ? "The whole interval is above zero: the lift is very probably real, though its size is uncertain." : "The interval includes zero: a lift this large could well be luck. Revenue is dominated by a few very large orders, and whether they happen to fall into one group or the other decides the result."));
   },
   read: T`<p>Each resample adds one block at the lift it produced. The pile shows how much the lift would vary between repetitions of the experiment. The shaded band is the middle 95 % of the pile, used as the confidence interval.</p>`,
   tryit: ["Draw single resamples and read the description below the chart each time.", "Draw 2,000. Is zero inside the shaded band?", "Run a few new experiments. The true lift is the same each time (about +18 %). How different are the observed lifts?"],

@@ -59,8 +59,8 @@ SVL.chooser = {
     { goal: "plan", outcome: "num", when: "How many observations?", method: "Power analysis for a difference in means", note: "Fix the smallest difference worth detecting, the significance level and the power; the sample size follows.", unit: 8 },
     /* missing values */
     { goal: "gaps", outcome: "any", when: "Few gaps, or gaps that depend only on the explanatory variables of a regression", method: "Complete-case analysis, after counting and comparing", note: "Count what is missing and compare cases with and without values first. For a mean or a share, gaps related to the value bias the result.", unit: 18 },
-    { goal: "gaps", outcome: "any", when: "Gaps that depend on recorded variables", method: "Multiple imputation with Rubin's rules", note: "Put the outcome and every variable that predicts the gaps into the imputation model. Never analyse a single filled-in data set as if it were measured.", alt: "weighting the complete cases by the inverse of their probability of being observed", unit: 18 },
-    { goal: "gaps", outcome: "any", when: "Gaps that may depend on the missing values themselves", method: "Delta adjustment and tipping-point analysis", note: "Report how large a departure from 'missing at random' would change the conclusion, in the units of the outcome.", unit: 18 },
+    { goal: "gaps", outcome: "any", when: "Gaps that depend on recorded variables", method: "Multiple imputation with Rubin's rules", note: "Put the outcome and every variable that predicts the gaps into the imputation model. Never analyse a single filled-in data set as if it were measured.", alt: "weighting the complete cases by the inverse of their probability of being observed.", unit: 18 },
+    { goal: "gaps", outcome: "any", when: "Gaps that may depend on the missing values themselves", method: "Delta adjustment and tipping-point analysis", note: "Report how large a departure from “missing at random” would change the conclusion, in the units of the outcome.", unit: 18 },
     { goal: "gaps", outcome: "any", when: "Gaps in the inputs of a prediction model", method: "Fill from the training data and add a missing indicator", note: "The gap itself can carry information. Compute fill values on the training data only.", unit: 18 },
     /* equivalence, non-inferiority, synthesis */
     { goal: "evidence", outcome: "num", when: "Show that two products or methods are practically the same", method: "Equivalence test: two one-sided tests, or the 90 % interval inside ±Δ", note: "Fix the margin in advance. To judge single measurements, add limits of agreement.", unit: 19 },
@@ -89,7 +89,7 @@ SVL.page("about", {
 <li><b>Labs:</b> each lab says how to read its picture, what to try, and what it shows.</li>
 <li><b>Words:</b> technical terms are underlined where they first matter; select one to see its definition. All of them are in the <a href="#glossary">glossary</a>.</li>
 <li><b>At work:</b> one application to pharmaceutical or market data per unit.</li>
-<li><b>Check yourself:</b> five questions with explanations.</li>
+<li><b>Check yourself:</b> five questions or more, with explanations.</li>
 </ul>
 
 <h2>Where the numbers come from</h2>
@@ -106,7 +106,7 @@ SVL.page("about", {
 <p>Labs without a mark are calculators or drawings of a formula; they contain no data.</p>
 
 <h2>How the calculations were checked</h2>
-<p>All statistics on these pages are computed in your browser by a small library written for this course. Its results were compared with SciPy, statsmodels and scikit-learn in more than 1,500 automated checks: distributions and their quantiles, tests, regression and generalised linear models, Kaplan–Meier, log-rank and Cox, mixed models, time-series functions, principal components and clustering. The numbers quoted in the worked examples were computed separately in Python.</p>
+<p>All statistics on these pages are computed in your browser by a small library written for this course. Its results were compared with SciPy, statsmodels and scikit-learn in more than 1,500 automated checks: distributions and their quantiles, tests, regression and generalised linear models, Kaplan–Meier, log-rank and Cox, mixed models, time-series functions, principal components and clustering, multiple imputation and meta-analysis. The numbers quoted in the worked examples were computed separately in Python.</p>
 
 <h2>Limits</h2>
 <ul>

@@ -150,7 +150,7 @@ SVL.formula("u10-ridge", {
     ["pen1", T`\sum |b_j|`, "lasso penalty", "Every bit of coefficient costs the same. Small coefficients are not worth their price and are set exactly to zero."]
   ],
   example: T`<p>Before either method is used, the predictors are put on a common scale (standardised), so that the penalty treats them alike whether they were measured in grams or tonnes.</p>
-<p>In the lab below, lasso with a moderate λ keeps the three predictors that truly matter and drops the five that do not. Ordinary regression gives all eight a non-zero coefficient.</p>`
+<p>In the lab below, lasso with a moderate λ typically keeps the three predictors that truly matter and drops most or all of the five that do not. Ordinary regression gives all eight a non-zero coefficient.</p>`
 });
 
 /* ------------------------------------------------------------------ labs */
@@ -191,7 +191,7 @@ SVL.lab("u10-dummy", {
     P.legend([{ label: "group A", color: "blue", kind: "circle" }, { label: "group B", color: "orange", kind: "square" }]);
     const k = v => (v >= 0 ? "+" : "−") + fmt(Math.abs(v), 2);
     L.set("b0", fmt(b[0], 1) + " k€"); L.set("b1", k(b[1]) + " k€"); L.set("b2", k(b[2]) + " k€"); L.set("b3", k(b[3]) + " k€ per year"); L.set("p3", pval(m.p[3]));
-    L.say(T`The fitted model is \(\widehat{\text{salary}} = ${fmt(b[0], 1)} ${k(b[1])}\cdot\text{years} ${k(b[2])}\cdot B ${k(b[3])}\cdot B \cdot \text{years}\), where \(B\) is 1 for group B and 0 for group A. ` + (m.p[3] <= 0.05 ? `The lines are not parallel: the gap is ${k(b[2])} k€ at the start and ${k(b[2] + 20 * b[3])} k€ after 20 years. “The” pay gap does not exist here; it depends on experience.` : `The lines are parallel within the limits of chance, so the gap between the groups is about ${k(b[2] + 12.5 * b[3])} k€ at every level of experience.`));
+    L.say(T`The fitted model is \(\widehat{\text{salary}} = ${fmt(b[0], 1)} ${k(b[1])}\cdot\text{years} ${k(b[2])}\cdot B ${k(b[3])}\cdot B \cdot \text{years}\), where \(B\) is 1 for group B and 0 for group A. ` + (m.p[3] <= 0.05 ? `The lines are not parallel: the gap is ${k(b[2])} k€ at the start and ${k(b[2] + 20 * b[3])} k€ after 20 years. “The” pay gap does not exist here; it depends on experience.` : L.s.tilt === 0 ? `The lines are parallel within the limits of chance, so the gap between the groups is about ${k(b[2] + 12.5 * b[3])} k€ at every level of experience.` : `No tilt is detected (${SVL.peq(m.p[3])}). In the middle of the career the gap is about ${k(b[2] + 12.5 * b[3])} k€. In this simulation the lines truly do tilt, by ${k(L.s.tilt)} k€ a year: too little to show through this scatter.`));
   },
   read: T`<p>Each marker is one employee. The two lines are the fitted model for group A (circles) and group B (squares). The readouts are the four coefficients.</p>`,
   tryit: ["Set the tilt to 0 and move the shift. Which coefficient follows?", "Now set the shift to 0 and the tilt to −0.5. Describe the pay gap in words.", "With a tilt in the model, what exactly does the “shift” coefficient tell you? At which point on the horizontal axis is it measured?"],

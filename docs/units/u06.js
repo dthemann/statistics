@@ -161,7 +161,7 @@ SVL.formula("u06-t", {
   ],
   example: T`<p>25 bottles, average \(\bar{x} = 498.48\) ml, standard deviation \(s = 2.43\) ml, label \(\mu_0 = 500\) ml.</p>
 <p>Standard error: \(2.43 / \sqrt{25} = 2.43 / 5 = 0.486\) ml. Gap: \(498.48 - 500 = -1.52\) ml. So \(t = -1.52 / 0.486 = -3.13\).</p>
-<p>The average lies about three standard errors below the label. With 24 degrees of freedom such a value, or a more extreme one, has probability \(p = 0.0045\): the machine is almost certainly under-filling. These are the numbers of exercise 6.1.</p>`,
+<p>The average lies about three standard errors below the label. With 24 degrees of freedom such a value, or a more extreme one, has probability \(p = 0.0045\): strong evidence that the machine is under-filling. These are the numbers of exercise 6.1.</p>`,
   why: T`<p>Top: the signal, how far the data are from the claim. Bottom: the noise, how much an average of \(n\) values wobbles by chance. A test statistic is nearly always a signal divided by noise.</p>`
 });
 SVL.formula("u06-welch", {
@@ -190,8 +190,8 @@ SVL.formula("u06-pairedt", {
     ["sd", T`s_d`, "standard deviation of the differences", "How much the individual changes vary. Differences between units have dropped out, so this is usually much smaller than the spread of the raw measurements."],
     ["n", "n", "the number of pairs", "Not the number of measurements: 12 vans measured twice are 12 pairs."]
   ],
-  example: T`<p>Fuel additive (exercise 6.3): 12 vans, average change \(\bar{d} = -0.35\) litres per 100 km, \(s_d = 0.25\).</p>
-<p>Standard error: \(0.25 / \sqrt{12} = 0.071\). So \(t = -0.35 / 0.071 = -4.95\) and \(p = 0.0004\). The same data analysed as two separate groups give \(p = 0.52\): the saving is invisible because the vans differ from each other far more than the additive changes any of them.</p>`
+  example: T`<p>Fuel additive (exercise 6.3): 12 vans, average change \(\bar{d} = -0.353\) litres per 100 km, \(s_d = 0.247\).</p>
+<p>Standard error: \(0.247 / \sqrt{12} = 0.0713\). So \(t = -0.353 / 0.0713 = -4.95\) and \(p = 0.0004\). The same data analysed as two separate groups give \(p = 0.52\): the saving is invisible because the vans differ from each other far more than the additive changes any of them.</p>`
 });
 SVL.formula("u06-propz", {
   title: "The z statistic for two proportions",
@@ -391,7 +391,7 @@ SVL.lab("u06-perm", {
     Q.vline(obs, { label: "observed difference " + fmt(obs, 1) }).vline(-obs, { color: "ink2", alpha: 0.5 });
     Q.legend([{ label: "shuffles less extreme than the observed difference", color: "blue", kind: "rect" }, { label: "at least as extreme", color: "red", kind: "rect" }]);
     L.set("obs", fmt(obs, 1) + " days"); L.set("k", fmt(L.perm.length, 0)); L.set("p", L.perm.length ? pval(p) : "–"); L.set("w", "p = " + pval(S.welch(L.std, L.neu).p));
-    L.say(!L.perm.length ? "Press “Shuffle the labels once” and watch the colours move while the numbers stay where they are." : L.perm.length < 200 ? `${L.perm.length} shuffle${L.perm.length > 1 ? "s" : ""} so far. Each one adds a block to the lower chart. Keep going, or run 1,000 at once.` : `In <b>${pct(p)}</b> of ${fmt(L.perm.length, 0)} shuffles, chance alone produced a difference at least as large as the observed one. ${p <= 0.05 ? "That is rare enough to call significant at the 5 % level." : "That is suggestive but not rare enough for the usual 5 % threshold: the pilot is promising, not conclusive."}`);
+    L.say(!L.perm.length ? "Press “Shuffle the labels once” and watch the colours move while the numbers stay where they are." : L.perm.length < 200 ? `${L.perm.length} shuffle${L.perm.length > 1 ? "s" : ""} so far. Each one adds a block to the lower chart. Keep going, or run 1,000 at once.` : `In <b>${pct(p)}</b> of ${fmt(L.perm.length, 0)} shuffles, chance alone produced a difference at least as large as the observed one. ${p <= 0.05 ? "That is rare enough to call significant at the 5 % level." : p <= 0.15 ? "That is suggestive but not rare enough for the usual 5 % threshold: the pilot is promising, not conclusive." : "Judged by this summary, a difference like the observed one is nothing unusual: chance produces it quite often. The choice of the summary matters, which is why it must be made before looking at the data."}`);
   },
   read: T`<p>Top: every dot is one patient; its position is fixed, only the colour (the label) changes when you shuffle. The short vertical marks are the two group summaries. Bottom: the pile of differences that shuffling has produced so far, with the real difference as a dashed line.</p>`,
   tryit: ["Shuffle once, several times. The patients stay put; only the labels move. Watch how much the group difference jumps around.", "Run 1,000 shuffles and compare the result with the Welch test on the right.", "Switch to the median. The lower chart becomes lumpy. With 19 patients, a difference of medians can take only few values."],

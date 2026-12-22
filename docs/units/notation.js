@@ -78,18 +78,18 @@ SVL.page("notation", {
 <div class="table-wrap"><table class="table">
 <thead><tr><th>Letter</th><th>Name</th><th>Usually stands for</th></tr></thead>
 <tbody>
-<tr><td>\(\alpha\)</td><td>alpha</td><td>The false-alarm rate you accept in a test (week 6); also the starting value of a line</td></tr>
+<tr><td>\(\alpha\)</td><td>alpha</td><td>The false-alarm rate you accept in a test (week 6); also the smoothing weight of a forecast (week 13)</td></tr>
 <tr><td>\(\beta\)</td><td>beta</td><td>A regression coefficient (weeks 9 to 11); also the miss rate of a test (week 6)</td></tr>
 <tr><td>\(\delta\), \(\Delta\)</td><td>delta</td><td>A difference or a change</td></tr>
 <tr><td>\(\varepsilon\)</td><td>epsilon</td><td>The random error or noise in a model</td></tr>
-<tr><td>\(\theta\)</td><td>theta</td><td>A generic unknown quantity</td></tr>
-<tr><td>\(\lambda\)</td><td>lambda</td><td>A rate: events per unit of time (weeks 3 and 14); also the strength of a penalty (week 10)</td></tr>
+<tr><td>\(\theta\)</td><td>theta</td><td>A generic unknown quantity; also the average length of one wait (week 3)</td></tr>
+<tr><td>\(\lambda\)</td><td>lambda</td><td>A rate: events per unit of time (week 3); also the strength of a penalty (week 10), the weight of a group (week 16) and the variance of a component (week 17)</td></tr>
 <tr><td>\(\mu\)</td><td>mu</td><td>A true average</td></tr>
 <tr><td>\(\pi\)</td><td>pi</td><td>The number 3.14159…, or a true proportion</td></tr>
 <tr><td>\(\rho\)</td><td>rho</td><td>A true correlation</td></tr>
 <tr><td>\(\sigma\)</td><td>sigma</td><td>A true standard deviation; \(\sigma^2\) is the variance</td></tr>
 <tr><td>\(\Sigma\)</td><td>capital sigma</td><td>“Add up”</td></tr>
-<tr><td>\(\tau\)</td><td>tau</td><td>The spread between groups (weeks 12 and 16)</td></tr>
+<tr><td>\(\tau\)</td><td>tau</td><td>The spread between groups or studies (weeks 16 and 19); also a time horizon (week 14)</td></tr>
 <tr><td>\(\chi^2\)</td><td>chi-square (“kai square”)</td><td>A test statistic for counts (week 7)</td></tr>
 </tbody></table></div>
 <aside class="key"><p>When a formula looks impenetrable, do three things. Find the equals sign: left of it is what is being defined, right of it is the recipe. Name every letter. Then read the recipe from the inside out. Every formula card in this course does exactly this for you.</p></aside>

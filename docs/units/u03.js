@@ -234,7 +234,7 @@ SVL.unit({
 <aside class="trap"><p>The beta distribution describes a <i>share</i> or a <i>probability</i>, never a count. And the “+ 1” in its settings is a starting assumption: before the first throw, every hit rate was taken to be equally likely (the flat, uniform curve). With only a handful of observations that starting point still matters. Week 12 is about choosing it well.</p></aside>
 
 <h2 data-toc="Lognormal"><span class="kicker">Portrait 10 of 13 · measuring</span>Lognormal: many small pushes multiplied</h2>
-<aside class="story"><p>Go back to the Galton board and change one rule. Every ball now carries a value of 100, and at each peg the value is not shifted but <i>multiplied</i>: up by a quarter on a bounce to the right, down by a fifth on a bounce to the left. One step each way cancels exactly (100 → 125 → 100). Half the balls still end below 100 and half above, just as before. But after twelve pegs the losers are squeezed into the narrow space between 7 and 100, while the winners are strung out all the way to 1,455. The average ball is worth 134, more than the typical ball, because a few big winners pull the average up.</p>
+<aside class="story"><p>Go back to the Galton board and change one rule. Every ball now carries a value of 100, and at each peg the value is not shifted but <i>multiplied</i>: up by a quarter on a bounce to the right, down by a fifth on a bounce to the left. One step each way cancels exactly (100 → 125 → 100). As many balls end below 100 as above, just as before. But after twelve pegs the losers are squeezed into the narrow space between 7 and 100, while the winners are strung out all the way to 1,455. The average ball is worth 134, more than the typical ball, because a few big winners pull the average up.</p>
 <p>This is how money behaves. Pay rises, rents, prices and company sales change by <i>percentages</i>, not by fixed amounts, so every change scales with what is already there. Many small multiplications produce a lopsided pattern with a long right tail: the [[lognormal distribution]]. Take the logarithm of the values and the bell curve reappears, which is where the name comes from.</p></aside>
 <div data-lab="u03-multiply"></div>
 <dl class="facts">
@@ -244,7 +244,7 @@ SVL.unit({
 <div><dt>Average</dt><dd>\(e^{\mu + \sigma^2/2}\), always above the median</dd></div>
 </dl>
 <div data-formula="u03-lnorm"></div>
-<aside class="eg"><p><b>The bar.</b> Ten people sit in a bar, each earning 40,000 a year. A billionaire walks in. The <i>average</i> income in the room is now over 90 million, and not one of the ten is a cent richer. In long-tailed data the average describes nobody. Ask for the median.</p></aside>
+<aside class="eg"><p><b>The bar.</b> Ten people sit in a bar, each with savings of 40,000. A billionaire walks in. The <i>average</i> wealth in the room is now over 90 million, and not one of the ten is a cent richer. In long-tailed data the average describes nobody. Ask for the median.</p></aside>
 <aside class="work"><ul>
 <li>Incomes, wealth and house prices; the sizes of cities and companies.</li>
 <li>Order sizes and annual sales per customer: most accounts are small, a few are giants. This is why week 1 recommended a logarithmic axis for them.</li>
@@ -788,7 +788,7 @@ SVL.lab("u03-six", {
     L.set("n", fmt(n, 0)); L.set("avg", n ? fmt(S.mean(g), 1) : "–"); L.set("max", n ? fmt(S.max(g), 0) + " " + unit : "–"); L.set("late", n ? pct(late, 0) : "–");
     L.say(!n ? "Choose what you are waiting for and play. The squares on top show the tries of the latest game; the chart collects the lengths of all games."
       : "The latest game took " + len + " " + (len === 1 ? unit.slice(0, -1) : unit) + ". " + (n < 30 ? "Play more games to see the pattern: the formula (orange) says that a success on the very first try is the single most likely outcome, even though the average is " + m + "."
-        : "After " + fmt(n, 0) + " games the average is " + fmt(S.mean(g), 1) + " (formula: " + m + "). The most common game length is 1, yet " + pct(late, 0) + " of the games dragged on beyond " + 2 * m + " tries (formula: " + pct(Math.pow(1 - p, 2 * m), 0) + "); the longest took " + S.max(g) + "."));
+        : "After " + fmt(n, 0) + " games the average is " + fmt(S.mean(g), 1) + " (formula: " + m + "). The single most likely game length is 1, yet " + pct(late, 0) + " of the games dragged on beyond " + 2 * m + " tries (formula: " + pct(Math.pow(1 - p, 2 * m), 0) + "); the longest took " + S.max(g) + "."));
   },
   read: T`<p>Top: the latest game, one square per try; the filled square is the success. Bottom: one bar for each possible game length, showing the share of your games that took exactly that many tries. The orange squares are the geometric formula.</p>`,
   tryit: ["Play ten single games of “a six on a die” and write down the lengths. Does the list look the way you expected?", "Play 500 games. Which game length is the most common? Why is it not 6?", "Switch to the rare marker. The average is 20 patients; how long was the unluckiest search?"],
@@ -1273,12 +1273,12 @@ SVL.lab("u03-approx", {
     P.legend([{ label: "binomial (exact)", color: "blue", kind: "rect" }, { label: "Poisson with the same mean", color: "orange", kind: "square" }, { label: "normal with the same mean and spread", color: "aqua" }]);
     P.hover(h => { const k = Math.round(h.x); if (k < lo || k > hi) return null; return { x: k, title: k + " successes", rows: [["binomial", pct(D.binom.pmf(k, n, p), 2), "blue"], ["Poisson", pct(D.pois.pmf(k, m), 2), "orange"], ["normal", pct(D.norm.cdf(k + 0.5, m, sd) - D.norm.cdf(k - 0.5, m, sd), 2), "aqua"]] }; });
     L.set("m", fmt(m, 1)); L.set("ep", pct(ep, 2)); L.set("en", pct(en, 2));
-    const okP = n >= 20 && p <= 0.05, okN = m >= 10 && n * (1 - p) >= 10;
-    L.say((okP ? "<b>Poisson works:</b> many tries and a small probability, so only the expected count matters. " : "<b>Poisson is off:</b> the success probability is not small, so the binomial is narrower than a Poisson with the same mean. ") + (okN ? "<b>Normal works:</b> at least 10 successes and 10 failures are expected, enough for the bars to look like a bell." : "<b>Normal is off:</b> fewer than 10 successes are expected, so the bars are lopsided and squeezed against zero; a symmetric bell cannot follow them."));
+    const skew = (1 - 2 * p) / sd, okP = p <= 0.05, midP = !okP && p <= 0.12, okN = m >= 10 && n * (1 - p) >= 10, symN = !okN && n >= 10 && skew < 0.2;
+    L.say((okP ? "<b>Poisson works:</b> the success probability is small, so only the expected count matters. " : midP ? "<b>Poisson is roughly right:</b> the success probability is not quite small, so the binomial is a little narrower than a Poisson with the same mean. " : "<b>Poisson is off:</b> the success probability is not small, so the binomial is clearly narrower than a Poisson with the same mean. ") + (okN ? "<b>Normal works:</b> at least 10 successes and 10 failures are expected, enough for the bars to look like a bell." : symN ? "<b>Normal works here too:</b> fewer than 10 successes are expected, but with a chance close to 50 % the bars are nearly symmetric, and that is what the bell needs." : "<b>Normal is off:</b> fewer than 10 successes are expected, so the bars are lopsided and squeezed against zero; a symmetric bell cannot follow them."));
   },
   read: T`<p>Where a square sits on top of a bar, the Poisson shortcut is right for that count. Where the curve passes through the bar tops, the normal shortcut is right.</p>`,
   tryit: ["n = 400, p = 0.5 %: rare events. Which shortcut fits, which does not?", "n = 100, p = 50 %: a coin. Now the other way round. Why?", "Find a setting where all three agree, and one where neither shortcut is good."],
-  shows: T`<p>Rules of thumb worth keeping: Poisson for many tries with a small probability; normal once at least about 10 successes and 10 failures are expected. Outside these zones, use the exact binomial.</p>`
+  shows: T`<p>Rules of thumb worth keeping: Poisson for many tries with a small probability; normal once at least about 10 successes and 10 failures are expected (earlier if the chance is close to 50 %). Outside these zones, use the exact binomial.</p>`
 });
 
 /* ------------------------------------------------------------------ all thirteen in one place (explorer and recognition game) */

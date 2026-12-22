@@ -23,10 +23,10 @@ SVL.unit({
   html: T`
 <h2>Count first</h2>
 <aside class="plain"><p>Every real data set has gaps: a survey question left blank, a laboratory value never measured, a pharmacy that did not report in March, a patient who did not come to the last visit. And every analysis decides something about them, often without anyone noticing. Most software silently drops every row with a gap. A colleague fills the blanks with the average. Both decisions can change the answer.</p>
-<p>Before any method comes counting. For each variable: how much is missing? For the table: how many rows are complete? Two things often surprise. A few per cent missing in each of many columns can leave a large share of rows incomplete. And missing values are not always empty cells: codes such as 999, −1 or 0 often mean "not measured", and the software then treats them as real numbers.</p></aside>
+<p>Before any method comes counting. For each variable: how much is missing? For the table: how many rows are complete? Two things often surprise. A few per cent missing in each of many columns can leave a large share of rows incomplete. And missing values are not always empty cells: codes such as 999, −1 or 0 often mean “not measured”, and the software then treats them as real numbers.</p></aside>
 <div data-formula="u18-complete"></div>
 <div data-lab="u18-rows"></div>
-<aside class="trap"><p>Find out how "not measured", "not applicable", "refused" and "zero" were recorded. They are four different things. A data set that stores all four as 0 cannot be analysed correctly, and a single code 999 among blood values moves their average far more than any real patient could.</p></aside>
+<aside class="trap"><p>Find out how “not measured”, “not applicable”, “refused” and “zero” were recorded. They are four different things. A data set that stores all four as 0 cannot be analysed correctly, and a single code 999 among blood values moves their average far more than any real patient could.</p></aside>
 
 <h2>Why it is missing</h2>
 <aside class="plain"><p>What matters is not how many values are missing but <b>why</b>. Imagine blood pressure at a 12-month check-up, missing for a third of the patients. There are three kinds of reason.</p></aside>
@@ -37,7 +37,7 @@ SVL.unit({
 <tr><td><b>[[MAR]]</b>: missing at random</td><td>The gaps depend on things that <i>were</i> recorded, and beyond that not on the missing value.</td><td>Older patients miss the visit more often, and age is in the data.</td></tr>
 <tr><td><b>[[MNAR]]</b>: missing not at random</td><td>The gaps depend on the missing value itself, even among patients who look alike in the data.</td><td>Patients whose blood pressure is high avoid the visit.</td></tr>
 </tbody></table></div>
-<p>The names are unfortunate. "Missing at random" does not mean harmless; it means random <i>once the recorded variables are taken into account</i>. In the lab below the same 400 patients lose about a third of their values by each mechanism, and because the data are simulated, the lost values can still be shown.</p>
+<p>The names are unfortunate. “Missing at random” does not mean harmless; it means random <i>once the recorded variables are taken into account</i>. In the lab below the same 400 patients lose about a third of their values by each mechanism, and because the data are simulated, the lost values can still be shown.</p>
 <div data-predict="u18-p1"></div>
 <div data-lab="u18-mech"></div>
 <aside class="key"><p>The data can show that gaps are <i>not</i> MCAR: if the patients with and without a value differ in recorded variables, the gaps are not pure chance. But the data can never show that the gaps are MAR rather than MNAR, because that would require the very values that are missing. That judgement needs knowledge of how the data came about, or a sensitivity analysis.</p></aside>
@@ -82,17 +82,17 @@ SVL.unit({
 <h2>Prediction is different</h2>
 <aside class="plain"><p>All of the above concerns estimating something that holds in the population: a mean, an effect, a relationship. A prediction model has another goal: good forecasts for new cases, which will have gaps too. Two things change.</p>
 <ul>
-<li><b>The gap can be information.</b> A laboratory value that was never ordered often means the doctor saw no reason to order it. A <b>[[missing indicator]]</b>, an extra yes/no variable "value missing", lets the model use that. For estimating relationships this trick gives biased coefficients; for prediction it is often the best simple choice. In the notebook it raises the AUC of a readmission model from 0.62 to 0.68.</li>
+<li><b>The gap can be information.</b> A laboratory value that was never ordered often means the doctor saw no reason to order it. A <b>[[missing indicator]]</b>, an extra yes/no variable “value missing”, lets the model use that. For estimating relationships this trick gives biased coefficients; for prediction it is often the best simple choice. In the notebook it raises the AUC of a readmission model from 0.62 to 0.68.</li>
 <li><b>The same rules must apply at prediction time.</b> Fill values are computed on the training data only and applied unchanged to new cases. Computing them on all data, test cases included, leaks information and flatters the evaluation.</li>
 </ul>
-<p>The indicator works only as long as the reasons for gaps stay the same. If a new guideline orders the test for everybody, "not ordered" loses its meaning, and the model must be retrained.</p></aside>
+<p>The indicator works only as long as the reasons for gaps stay the same. If a new guideline orders the test for everybody, “not ordered” loses its meaning, and the model must be retrained.</p></aside>
 
 <h2>A checklist</h2>
 <div class="table-wrap"><table class="table">
 <thead><tr><th>Step</th><th>Question</th></tr></thead>
 <tbody>
 <tr><td>Prevent</td><td>Can the design avoid gaps: fewer questions, reminders, follow-up of dropouts, a reason recorded for every missing value?</td></tr>
-<tr><td>Count</td><td>How much is missing per variable, how many rows are complete, which patterns occur, which codes mean "missing"?</td></tr>
+<tr><td>Count</td><td>How much is missing per variable, how many rows are complete, which patterns occur, which codes mean “missing”?</td></tr>
 <tr><td>Compare</td><td>Do cases with and without a value differ in recorded variables? If yes, the gaps are not MCAR.</td></tr>
 <tr><td>Reason</td><td>What could make a value go missing? Is MAR plausible given the recorded variables, or could the value itself matter?</td></tr>
 <tr><td>Analyse</td><td>Complete cases if the gaps are few, or depend only on the explanatory variables of a regression; otherwise multiple imputation or weighting, with a rich model.</td></tr>
@@ -107,7 +107,7 @@ SVL.unit({
 <li><b>Registries and real-world data.</b> Laboratory values, disease stage or smoking status are missing more often for some patients than others, and often for reasons linked to their health. Report how much is missing per variable, impute with a rich model, and show a sensitivity analysis before drawing conclusions about effectiveness.</li>
 <li><b>Trials with dropouts.</b> Patients who stop treatment because it does not work, or because of side effects, are not a random part of their arm. Last observation carried forward is not a safe default (exercise 18.4). Agree in advance on what exactly is being estimated, the primary imputation approach, and a tipping-point analysis.</li>
 <li><b>Surveys.</b> Income, prescribing volumes and similar sensitive questions are skipped by particular groups. Compare those who answered with those who did not, and weight or impute using what is known about everybody.</li>
-<li><b>Customer and CRM data for prediction.</b> An empty field ("no e-mail address", "no last purchase date") is often informative. In a scoring model, a missing indicator can carry real information, provided that the way the data are recorded does not change.</li>
+<li><b>Customer and CRM data for prediction.</b> An empty field (“no e-mail address”, “no last purchase date”) is often informative. In a scoring model, a missing indicator can carry real information, provided that the way the data are recorded does not change.</li>
 </ul>`,
   quiz: [
     { q: "In a survey, 30 % skip the income question. Younger respondents skip it far more often, and they earn less. What does the average of the answers do?", options: ["It is correct, because 70 % is a large sample.", "It is too high, because the answers over-represent older, better-off respondents.", "It is too low.", "Nothing can be said."], answer: 1, why: "The gaps depend on age, which is recorded (MAR given age), and age is related to income. The answers over-represent older respondents and therefore higher incomes. Weighting or imputation within age groups repairs this, as long as the gaps depend on nothing else." },
@@ -115,16 +115,16 @@ SVL.unit({
     { q: "Every missing cholesterol value is replaced by the average of the measured ones. What happens to the standard deviation and to the correlation with age?", options: ["Both stay the same.", "Both shrink, and the reported standard error of the mean is too small.", "Both grow.", "The standard deviation grows, the correlation shrinks."], answer: 1, why: "Many identical values reduce the spread, and values that ignore age weaken the relationship with age. The analysis also believes it has all measurements, so its standard errors are too small." },
     { q: "Twenty imputed data sets give means that differ noticeably from one another. What does this spread measure?", options: ["A programming error.", "The uncertainty caused by the missing values, which Rubin's rules add to the uncertainty each analysis reports by itself.", "The bias of the imputation.", "The sampling error of the complete data."], answer: 1, why: "The between-imputation variance B exists only because values are missing. The total variance is the average within-imputation variance plus (1 + 1/m) times B." },
     { q: "A trial's result would lose significance if the treatment arm's dropouts had done 0.5 kg worse than similar patients who stayed. What do you conclude?", options: ["The result is robust.", "The result is fragile: a departure from MAR that small is entirely plausible.", "The tipping point proves the data are MNAR.", "Nothing; tipping points do not matter."], answer: 1, why: "The tipping point says how far the missing values would have to depart from the MAR assumption to change the conclusion. Half a kilogram is well within what one would expect from people who stopped taking part, so the conclusion is fragile." },
-    { q: "In a model that predicts hospital readmission, a laboratory value is missing for patients whom the doctor did not test. What is a sensible simple approach?", options: ["Drop those patients.", "Fill the gap with a value computed on the training data and add a yes/no variable 'value missing'.", "Fill the gap with the mean of all patients, training and test data together.", "Ignore the laboratory value."], answer: 1, why: "For prediction, the fact that a test was not ordered carries information, and the indicator lets the model use it. The fill value must come from the training data alone. Dropping the patients is impossible at prediction time, since new patients will have gaps too." }
+    { q: "In a model that predicts hospital readmission, a laboratory value is missing for patients whom the doctor did not test. What is a sensible simple approach?", options: ["Drop those patients.", "Fill the gap with a value computed on the training data and add a yes/no variable “value missing”.", "Fill the gap with the mean of all patients, training and test data together.", "Ignore the laboratory value."], answer: 1, why: "For prediction, the fact that a test was not ordered carries information, and the indicator lets the model use it. The fill value must come from the training data alone. Dropping the patients is impossible at prediction time, since new patients will have gaps too." }
   ],
   traps: [
     "Letting software drop incomplete rows without counting how many go and checking who they are.",
     "Treating codes such as 999, −1 or 0 as measurements.",
-    "Calling data 'missing at random' because a test found no difference in recorded variables: MAR can never be proven from the data.",
+    "Calling data “missing at random” because a test found no difference in recorded variables: MAR can never be proven from the data.",
     "Filling gaps with the mean and then reporting spreads, correlations or standard errors.",
     "Analysing a single imputed data set as if all its values had been measured.",
     "Leaving the outcome out of the imputation model.",
-    "Using last observation carried forward as a 'conservative' default.",
+    "Using last observation carried forward as a “conservative” default.",
     "Reporting a result based on MAR without a sensitivity analysis when the gaps may depend on the missing values.",
     "Computing fill values on training and test data together in a prediction model."
   ],
@@ -169,7 +169,7 @@ SVL.formula("u18-complete", {
     ["k", T`1-p_k`, "the last of k variables", "A row is complete only if it is present in every one of the k variables. For gaps that occur independently, the probabilities multiply (week 2)."]
   ],
   example: T`<p>Twelve variables, each with 5 % missing: \(0.95^{12} = 0.54\). Only 54 % of the rows are complete, although no variable misses more than one value in twenty.</p>`,
-  why: T`<p>If gaps tend to occur in the same rows (a patient who misses a visit misses every value of that visit), more rows stay complete than the formula says. The formula describes the case in which gaps are scattered independently, which is the worst case for complete-case analysis.</p>`
+  why: T`<p>If gaps tend to occur in the same rows (a patient who misses a visit misses every value of that visit), more rows stay complete than the formula says. The formula describes gaps that are scattered independently. It can also be worse: if no two gaps ever fell into the same row, only \(1 - 12 \times 0.05 = 40\,\%\) of the rows would be complete.</p>`
 });
 SVL.formula("u18-rubin", {
   title: "Rubin's rules: the total uncertainty",
@@ -240,7 +240,7 @@ SVL.lab("u18-rows", {
       : `With ${k} variables and ${L.s.p} % missing in each, only ${pct(form, 0)} of the rows can be expected to be complete. A complete-case analysis would throw away ${pct(1 - form, 0)} of the rows, and with them every value they did contain.`);
   },
   read: T`<p>Top: the table, one small square per value. Orange squares are missing. Rows without any gap are blue, rows with at least one gap grey. Bottom: the share of complete rows as the share missing per variable grows; the line is the formula, the diamond this particular table.</p>`,
-  tryit: ["Set 12 variables and 5 % missing. How many rows survive?", "Set 1 variable. When does the formula become simply 1 − p?", "Tick 'Gaps tend to occur in the same rows'. Why does the diamond move above the line?"],
+  tryit: ["Set 12 variables and 5 % missing. How many rows survive?", "Set 1 variable. When does the formula become simply 1 − p?", "Tick “Gaps tend to occur in the same rows”. Why does the diamond move above the line?"],
   shows: T`<p>Small gaps in many variables add up to many incomplete rows. Dropping them all throws away much more information than the gaps themselves, which is the first argument for imputation.</p>`
 });
 
@@ -349,7 +349,7 @@ SVL.lab("u18-single", {
     L.say(msg[m]);
   },
   read: T`<p>Top: blue points were observed; orange points are the values the chosen method fills in (for multiple imputation, one of the 20 versions). Bottom, after pressing the button: in 200 new samples, how often the method's 95 % interval for the mean contains the true mean of 128. An honest method reaches about 95 % (dashed line).</p>`,
-  tryit: ["Go through the five methods and watch the three numbers above the plot. Which method gets the standard deviation wrong? Which the correlation?", "Press “Run 200 repetitions”. Which methods keep the promise of 95 %?", "Why does 'Prediction plus noise' fail in the repetitions although it looked right in one sample?"],
+  tryit: ["Go through the five methods and watch the three numbers above the plot. Which method gets the standard deviation wrong? Which the correlation?", "Press “Run 200 repetitions”. Which methods keep the promise of 95 %?", "Why does “Prediction plus noise” fail in the repetitions although it looked right in one sample?"],
   shows: T`<p>Mean imputation distorts almost everything; regression imputation fixes the mean but exaggerates relationships; adding noise fixes the values but not the uncertainty. Only multiple imputation gives both right numbers and honest intervals.</p>`
 });
 

@@ -55,9 +55,6 @@ Six further modules follow the same pattern. They build on modules 1 to 11 and c
 | 18 | `18_missing_data` | missingness patterns, MCAR / MAR / MNAR, complete-case analysis, mean and regression imputation, multiple imputation, Rubin's rules, chained equations, delta adjustment and tipping points, missing indicators for prediction | survey non-response · lab values in a registry · pharmacy panel · trial dropouts (LOCF vs. imputation) · weight-loss app |
 | 19 | `19_equivalence_meta_analysis` | equivalence margins, two one-sided tests, bioequivalence, non-inferiority, sample sizes, common- and random-effects meta-analysis, Q / I² / τ², prediction intervals, meta-regression, funnel plots, Egger's test | laboratory analysers (TOST, Bland–Altman) · video consultations · checkout tests in eight countries · BCG vaccine trials *(real data)* · sales-training evidence |
 
-The extension notebooks add two elements to each formula: a paragraph **"In plain words"** before it and a list
-**"Reading the formula"** after it that explains every symbol.
-
 ## Interactive companion and study guide
 
 * **[`COURSE.md`](COURSE.md)** — a 19-week plan: for each week the unit of the Visual Lab, the notebook, the exercises and what you can do afterwards.
@@ -68,6 +65,8 @@ The extension notebooks add two elements to each formula: a paragraph **"In plai
 ## How a module works
 
 1. **Concept** in prose → formula → pitfalls (⚠️).
+   All 19 notebooks explain their formulas for readers without prior knowledge: **"In plain words"** says what a formula
+   does, without symbols, and **"Reading the formula"** goes through it symbol by symbol.
 2. **🤔 Predict first** prompts: commit to an answer before running the next cell.
 3. **Visual demonstration**: nearly every idea is simulated and plotted — change the numbers and re-run.
 4. **✍️ Exercises — real-world use cases**: one for every core method; each creates its own data and has an empty cell for your work.

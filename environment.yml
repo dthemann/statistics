@@ -8,6 +8,8 @@
 # The version bounds are minimums; conda will install the newest compatible releases.
 # The notebooks were executed and verified with: Python 3.12, numpy 2.4, pandas 3.0, scipy 1.17,
 # matplotlib 3.10, seaborn 0.13, statsmodels 0.15, scikit-learn 1.8.
+# The extension notebooks 14-17 were executed with: Python 3.13, numpy 2.5, pandas 3.0, scipy 1.18,
+# matplotlib 3.11, seaborn 0.13, statsmodels 0.15, scikit-learn 1.9.
 name: statistics-deep-dive
 channels:
   - conda-forge
